@@ -14,12 +14,12 @@
 @font-face {
   font-family: 'Seriously Nostalgic';
   src: url('https://static.showit.co/file/i3a2i1-7QZOw4SFsF9MUDQ/146247/seriouslynostalgic-extracond.woff');
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: 'Seriously Nostalgic Italic';
   src: url('https://static.showit.co/file/_-NUGub4Sr2rpns-MaDx8Q/146247/seriouslynostalgicfnit-ucn.woff');
-  font-display: swap;
+  font-display: block;
 }
 
 /* ===== Base layout ===== */
