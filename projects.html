@@ -22,6 +22,19 @@ title: Projects by Erasmia
     <div class="container my-4">
       <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
 
+        <!-- The Mindful Planner -->
+        <div class="col">
+          <div class="card project-card h-100">
+            <div class="card-body">
+              <h5 class="card-title">The Mindful Planner</h5>
+              <p class="card-text">A calendar built around your intentions, with events, tasks, and a journal in one place.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 d-flex justify-content-end">
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalMindfulPlanner">View</button>
+            </div>
+          </div>
+        </div>
+
         <!-- Blender Animations -->
         <div class="col">
           <div class="card project-card h-100">
@@ -93,6 +106,46 @@ title: Projects by Erasmia
     </main>
 
     <!-- ===== Modals ===== -->
+
+    <!-- Mindful Planner modal: live demo embed -->
+    <div class="modal fade" id="modalMindfulPlanner" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">The Mindful Planner</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body text-center">
+            <div class="ratio ratio-16x9 mb-2">
+              <iframe data-src="https://www.mindfulplanner.app/demo" title="The Mindful Planner demo"></iframe>
+            </div>
+            <p class="text-end mb-3">
+              <small><a href="https://www.mindfulplanner.app/demo" target="_blank" rel="noopener">Open the demo in a new tab ↗</a></small>
+            </p>
+
+            <p class="text-start">
+              An intention-based calendar and journal. You set broad life intentions
+              (Health, Family, Creativity…), and the projects, calendar events, and
+              journal entries you add count toward them, with weekly streak charts
+              to show your progress.
+            </p>
+            <p class="text-start">
+              Features include a drag-and-drop week view, projects with tasks,
+              journals, post-its you can drag onto the calendar, customizable
+              dashboard panels, and two-way Google Calendar sync. The demo loads a
+              sample week to explore; nothing you change is saved.
+            </p>
+            <p class="text-start">
+              Built with Next.js, React, TypeScript, Tailwind CSS, Prisma, and
+              Supabase, and tested with Vitest.
+            </p>
+            <p class="text-start">
+              github repo: <a href="https://github.com/erpoulas/the_mindful_calendar">github.com/erpoulas/the_mindful_calendar</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
 
    <!-- p5.js modal with gif + description -->
     <div class="modal fade" id="modalP5" tabindex="-1" aria-hidden="true">
