@@ -330,6 +330,63 @@ a {
   overflow-wrap: anywhere;
 }
 
+/* ===== Previous / Next project buttons (modal footer, built by script.js) ===== */
+.project-nav {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 1rem;
+}
+
+.project-nav-link {
+  display: flex;
+  flex-direction: column;
+  max-width: 48%;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--brand-blue);
+  text-align: left;
+}
+
+.project-nav-next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.project-nav-label {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.project-nav-title {
+  font-family: var(--font-display-italic);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  letter-spacing: 0.025em;
+}
+
+.project-nav-link:focus-visible {
+  outline: 3px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .project-nav-link:hover {
+    color: var(--brand-blue-dark);
+  }
+
+  .project-nav-link:hover .project-nav-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+}
+
 /* Live app demo: 16:9 on wide screens, taller on phones so the embedded
    app gets a usable, phone-shaped viewport instead of a thin strip. */
 @media (max-width: 767.98px) {
@@ -476,6 +533,10 @@ a {
 
   .modal-body {
     padding: 1.25rem;
+  }
+
+  .project-nav-title {
+    font-size: 1.2rem;
   }
 
   .poster-img {
