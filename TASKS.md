@@ -4,6 +4,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 
 ## Layout & design
 - [x] Make the whole site work and look good on every screen size, including phones: navbar, home page, project grid, modals, footer, and phones held sideways (done: 4a0f543)
+- [ ] Fit the p5.js sketches in the projects popup: they are fixed 400x400 canvases shown in 16:9 boxes, so they sit off-centre on desktop and get cut off on phones (claimed: claude-responsive, 2026-12-02)
 
 ## Accessibility
 - [ ] Give the home page profile photo (`assets/me.jpg`) `alt` text
