@@ -31,7 +31,9 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh; /* tracks mobile browser toolbars showing/hiding */
   background-color: var(--bg-cream);
+  -webkit-text-size-adjust: 100%;
 }
 
 main {
@@ -110,9 +112,19 @@ a {
   transition: color 0.3s ease-in-out;
 }
 
-.navbar-nav .nav-link:hover {
+/* Current page: italic in brand blue (Bootstrap's default is near-black) */
+.navbar-nav .nav-link.active {
   font-family: var(--font-display-italic);
-  color: var(--brand-blue-dark);
+  color: var(--brand-blue);
+}
+
+/* Hover-only effects are limited to devices that can actually hover, so a
+   tap on a phone doesn't leave a link or button stuck in its hover state. */
+@media (hover: hover) {
+  .navbar-nav .nav-link:hover {
+    font-family: var(--font-display-italic);
+    color: var(--brand-blue-dark);
+  }
 }
 
 /* ===== Profile photo (homepage) ===== */
@@ -138,6 +150,16 @@ a {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
+/* Line the description up with the title's inner padding */
+.project-card .card-text {
+  margin: 0;
+  padding: 0 1rem;
+}
+
+.project-card .card-footer {
+  padding: 0 1rem 1rem;
+}
+
 /* ===== Brand buttons (project-card "View" buttons + footer social icons) ===== */
 .btn-primary {
   background-color: var(--brand-blue);
@@ -151,9 +173,15 @@ a {
   transition: transform 0.2s, background-color 0.2s;
 }
 
-.btn-primary:hover {
+@media (hover: hover) {
+  .btn-primary:hover {
+    background-color: var(--brand-blue-dark);
+    transform: scale(1.05);
+  }
+}
+
+.btn-primary:active {
   background-color: var(--brand-blue-dark);
-  transform: scale(1.05);
 }
 
 .card-title {
@@ -172,6 +200,33 @@ a {
   font-family: var(--font-display-italic);
   font-weight: 400;
   font-size: clamp(34px, 1.955rem + 0.68vw, 40.8px);
+  line-height: 1.1;
+}
+
+.modal-header {
+  align-items: flex-start;
+}
+
+.modal-header .btn-close {
+  margin-top: 0.25rem;
+}
+
+.modal-body p {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Long URLs (repo links) wrap instead of running off narrow screens */
+.modal-body a {
+  overflow-wrap: anywhere;
+}
+
+/* Live app demo: 16:9 on wide screens, taller on phones so the embedded
+   app gets a usable, phone-shaped viewport instead of a thin strip. */
+@media (max-width: 767.98px) {
+  .ratio-demo {
+    --bs-aspect-ratio: 150%;
+  }
 }
 
 /* ===== Modal carousels ===== */
@@ -205,6 +260,7 @@ a {
 .poster-img {
   max-width: 70%;
   height: auto;
+  margin-bottom: 1rem;
 }
 
 /* ===== Site footer ===== */
@@ -214,11 +270,80 @@ a {
   left: 0;
   width: 100%;
   z-index: 1000;
+  padding-bottom: calc(15px + env(safe-area-inset-bottom, 0px));
 
   font-family: var(--font-body);
   font-weight: 300;
   font-size: clamp(14px, 0.775rem + 0.4vw, 18px);
   text-align: center;
 
-  padding: 15px;
+  padding-top: 15px;
+}
+
+.site-footer .btn-primary {
+  margin: 0 0.25rem;
+}
+
+/* ===== Phones & short (landscape) screens =====
+   A fixed footer eats too much of a small viewport, so here it sits at the
+   end of the page instead (pushed to the bottom on short pages by flexbox). */
+@media (max-width: 767.98px), (max-height: 500px) {
+  main {
+    padding-bottom: 2.5rem;
+  }
+
+  .site-footer {
+    position: static;
+    margin-top: auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .navbar {
+    font-size: 26px;
+    padding: 0.5rem 0;
+  }
+
+  .navbar-nav {
+    justify-content: center !important;
+    gap: 2.5rem;
+  }
+
+  h1 {
+    margin: 1.75rem 1rem 0.75rem;
+    line-height: 1.05;
+  }
+
+  p {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+
+  .hero-text {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    line-height: 1.25;
+  }
+
+  .profile-pic {
+    width: 200px;
+  }
+
+  /* Full-screen modals on phones */
+  .modal-title {
+    font-size: 30px;
+  }
+
+  .modal-body {
+    padding: 1.25rem;
+  }
+
+  .poster-img {
+    max-width: 100%;
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 12%;
+  }
 }
