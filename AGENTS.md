@@ -17,7 +17,7 @@ This is Erasmia Poulassichidis's personal portfolio site, served at **erpoulas.c
 
 ### Adding a project
 1. Add a card to the grid in `projects.html` (copy an existing `.col` block). Keep the description to one or two lines and give it two or three tags (`.project-tags`): what kind of project it is first (Web app, Animation...), then the main tools.
-2. Give the card a cover image: a 16:9 JPEG, 960×540, in `assets/covers/` (screenshot, video frame or the artwork itself; put portrait images on a blurred copy of themselves, like `waterbottle-poster.jpg`). Add `width`/`height`, `loading="lazy"` and `alt` text.
+2. Give the card a cover image in `assets/covers/`: a screenshot, video frame or the artwork itself, as a 16:9 JPEG at 1440×810 so it stays sharp on high-resolution phone screens. Take screenshots at 2× pixel density, and put portrait images on a blurred copy of themselves, like `waterbottle-poster.jpg`. Add `width`/`height`, `loading="lazy"` and `alt` text.
 3. The card's title link (`.stretched-link`) is what makes the whole card clickable. Its `href` and `data-bs-target` must match the modal's `id`.
 4. Add its modal below the grid, with that unique `id`. Use the same `modal-dialog` classes as the other modals (`modal-lg modal-dialog-centered modal-fullscreen-sm-down`) so it goes full-screen on phones.
 5. Videos and other embeds go in a `.ratio` wrapper with `data-src`. Images get `alt` text and `loading="lazy"`.
