@@ -3,7 +3,7 @@
 Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS.md) for how to claim and check off tasks.
 
 ## Layout & design
-- [ ] Make the whole site work and look good on every screen size, including phones: navbar, home page, project grid, modals, footer, and phones held sideways (claimed: claude-responsive, 2026-12-02)
+- [x] Make the whole site work and look good on every screen size, including phones: navbar, home page, project grid, modals, footer, and phones held sideways (done: 4a0f543)
 
 ## Accessibility
 - [ ] Give the home page profile photo (`assets/me.jpg`) `alt` text
