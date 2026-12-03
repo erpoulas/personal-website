@@ -145,13 +145,35 @@ title: Projects by Erasmia
             <button class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body text-center">
-            <div class="ratio ratio-16x9 mb-3">
-                <iframe data-src="https://editor.p5js.org/erpoulas/full/hGUN1UkNG" allowfullscreen></iframe>
+            <!-- Each sketch is a fixed 400x400 canvas, hosted in sketches/ (copied
+                 from the p5.js editor); .sketch-frame keeps it square and scales
+                 it down evenly on narrow screens. -->
+            <div class="row row-cols-1 row-cols-lg-2 g-3 mb-2">
+              <div class="col">
+                <figure class="sketch">
+                  <div class="sketch-frame">
+                    <iframe data-src="sketches/loading-screen/index.html" title="Loading screen p5.js sketch" scrolling="no"></iframe>
+                  </div>
+                  <figcaption class="sketch-caption"><small>Loading Screen</small></figcaption>
+                </figure>
+              </div>
+              <div class="col">
+                <figure class="sketch">
+                  <div class="sketch-frame">
+                    <iframe data-src="sketches/interface/index.html" title="Interface p5.js sketch" scrolling="no"></iframe>
+                  </div>
+                  <figcaption class="sketch-caption"><small>Interface</small></figcaption>
+                </figure>
+              </div>
             </div>
-
-            <div class="ratio ratio-16x9 mb-3">
-                <iframe data-src="https://editor.p5js.org/erpoulas/full/3u50-0Qqo" allowfullscreen></iframe>
-            </div>
+            <p class="text-end mb-3">
+              <small>
+                See the code:
+                <a href="https://editor.p5js.org/erpoulas/sketches/hGUN1UkNG" target="_blank" rel="noopener" class="text-nowrap">Loading Screen ↗</a>
+                ·
+                <a href="https://editor.p5js.org/erpoulas/sketches/3u50-0Qqo" target="_blank" rel="noopener" class="text-nowrap">Interface ↗</a>
+              </small>
+            </p>
 
             <p class="text-start">
                 A series of interactive sketches built in <strong>p5.js</strong>, exploring

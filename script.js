@@ -10,6 +10,16 @@ function setFooterVar() {
 window.addEventListener('load', setFooterVar);
 window.addEventListener('resize', setFooterVar);
 
+// Scales each fixed-size p5.js sketch to fit its frame's current width
+// (see .sketch-frame in styles.css).
+const sketchResizer = new ResizeObserver((entries) => {
+  entries.forEach(({ target }) => {
+    const size = parseFloat(getComputedStyle(target).getPropertyValue('--sketch-size'));
+    target.style.setProperty('--sketch-scale', target.clientWidth / size);
+  });
+});
+document.querySelectorAll('.sketch-frame').forEach((frame) => sketchResizer.observe(frame));
+
 // Lazily loads modal iframes (video embeds, p5.js sketches) only while
 // their modal is open, so nothing loads on page load and nothing keeps
 // playing in the background after the modal is closed.

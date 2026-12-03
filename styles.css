@@ -236,7 +236,8 @@ a {
   display: block;
 }
 
-.carousel-caption {
+.carousel-caption,
+.sketch-caption {
   position: static;
   text-align: center;
   color: #fff;
@@ -254,6 +255,36 @@ a {
 
 .carousel-indicators [data-bs-target] {
   background-color: var(--brand-blue);
+}
+
+/* ===== p5.js sketches (modal) =====
+   The sketches draw on a fixed 400x400 canvas, so the iframe is always
+   rendered at that size and scaled as a whole (--sketch-scale, set by
+   script.js) to fit the frame's width. Nothing gets cropped. */
+.sketch {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.sketch-frame {
+  --sketch-size: 400px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 5px 5px 0 0;
+  background-color: rgb(220, 220, 220); /* matches the sketches' background while they load */
+}
+
+.sketch-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--sketch-size);
+  height: var(--sketch-size);
+  border: 0;
+  transform: scale(var(--sketch-scale, 1));
+  transform-origin: 0 0;
 }
 
 /* ===== Poster image (modal) ===== */
