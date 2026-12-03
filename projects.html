@@ -16,88 +16,142 @@ title: Projects by Erasmia
     <h1 class="text-center">My Projects</h1>
     <p class="text-center">A showcase of creative tech, design, and CS work.</p>
 
-        <!-- ===== Project Grid ===== -->
-
-      <!-- Cards grid -->
+    <!-- ===== Project Grid =====
+         Each card is one big link: the title's .stretched-link covers the
+         whole card, so a click or tap anywhere opens the project's modal.
+         Cover images live in assets/covers/ (16:9, 960x540; 1280x720 for the
+         featured card). -->
     <div class="container my-4">
-      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
 
-        <!-- The Mindful Planner -->
-        <div class="col">
-          <div class="card project-card h-100">
-            <div class="card-body">
-              <h5 class="card-title">The Mindful Planner</h5>
-              <p class="card-text">A calendar built around your intentions, with events, tasks, and a journal in one place.</p>
+      <!-- Featured: The Mindful Planner (image beside the text from lg up) -->
+      <article class="card project-card project-card-featured mb-4">
+        <div class="row g-0">
+          <div class="col-lg-7">
+            <div class="project-card-media">
+              <img src="assets/covers/mindful-planner.jpg" class="project-card-img" width="1280" height="720"
+                   alt="The Mindful Planner's week view, with colour-coded events, a journal and sticky notes">
             </div>
-            <div class="card-footer bg-transparent border-0 d-flex justify-content-end">
-              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalMindfulPlanner">View</button>
+          </div>
+          <div class="col-lg-5 d-flex">
+            <div class="card-body">
+              <p class="project-card-eyebrow">Featured · Live demo</p>
+              <h2 class="card-title">
+                <a href="#modalMindfulPlanner" class="stretched-link" data-bs-toggle="modal" data-bs-target="#modalMindfulPlanner">The Mindful Planner</a>
+              </h2>
+              <p class="card-text">A calendar built around your intentions, with events, tasks, and a journal in one place.</p>
+              <ul class="project-tags">
+                <li>Web app</li>
+                <li>Next.js</li>
+                <li>TypeScript</li>
+                <li>Supabase</li>
+              </ul>
             </div>
           </div>
         </div>
+      </article>
+
+      <!-- Cards grid (justify-content-center centres a short last row) -->
+      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 justify-content-center">
 
         <!-- Blender Animations -->
         <div class="col">
-          <div class="card project-card h-100">
+          <article class="card project-card h-100">
+            <div class="project-card-media">
+              <img src="assets/covers/nightfall.jpg" class="project-card-img" width="960" height="540" loading="lazy"
+                   alt="A blue butterfly on a stop sign in a dark city street at night">
+            </div>
             <div class="card-body">
-              <h5 class="card-title">Nightfall Animation</h5>
+              <h2 class="card-title">
+                <a href="#modalBlender" class="stretched-link" data-bs-toggle="modal" data-bs-target="#modalBlender">Nightfall Animation</a>
+              </h2>
               <p class="card-text">A spooky animation following a butterfly as day turns to night, trailed by a mysterious figure.</p>
+              <ul class="project-tags">
+                <li>Animation</li>
+                <li>Blender</li>
+              </ul>
             </div>
-            <div class="card-footer bg-transparent border-0 d-flex justify-content-end">
-              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBlender">View</button>
-            </div>
-          </div>
+          </article>
         </div>
 
         <!-- Skiing Penguin Animation -->
         <div class="col">
-          <div class="card project-card h-100">
+          <article class="card project-card h-100">
+            <div class="project-card-media">
+              <img src="assets/covers/skiing-penguin.jpg" class="project-card-img" width="960" height="540" loading="lazy"
+                   alt="A snowy hill dotted with low-poly pine trees">
+            </div>
             <div class="card-body">
-              <h5 class="card-title">Skiing Penguin Animation</h5>
+              <h2 class="card-title">
+                <a href="#modalSkiingPenguin" class="stretched-link" data-bs-toggle="modal" data-bs-target="#modalSkiingPenguin">Skiing Penguin Animation</a>
+              </h2>
               <p class="card-text">A character animation following a penguin skiing down a snowy slope.</p>
+              <ul class="project-tags">
+                <li>Animation</li>
+                <li>3D</li>
+              </ul>
             </div>
-            <div class="card-footer bg-transparent border-0 d-flex justify-content-end">
-              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalSkiingPenguin">View</button>
-            </div>
-          </div>
+          </article>
         </div>
 
         <!-- p5.js Loading Screens -->
         <div class="col">
-          <div class="card project-card h-100">
+          <article class="card project-card h-100">
+            <div class="project-card-media">
+              <img src="assets/covers/p5-sketches.jpg" class="project-card-img" width="960" height="540" loading="lazy"
+                   alt="Two p5.js sketches: three dots of a loading animation, and a panel of labelled sliders">
+            </div>
             <div class="card-body">
-              <h5 class="card-title">Experimenting in p5.js</h5>
+              <h2 class="card-title">
+                <a href="#modalP5" class="stretched-link" data-bs-toggle="modal" data-bs-target="#modalP5">Experimenting in p5.js</a>
+              </h2>
               <p class="card-text">Playful sketches in p5.js exploring timing, easing, and visual rhythm.</p>
+              <ul class="project-tags">
+                <li>Creative coding</li>
+                <li>p5.js</li>
+              </ul>
             </div>
-            <div class="card-footer bg-transparent border-0 d-flex justify-content-end">
-              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalP5">View</button>
-            </div>
-          </div>
+          </article>
         </div>
 
         <!-- Task Management Web App -->
         <div class="col">
-          <div class="card project-card h-100">
+          <article class="card project-card h-100">
+            <div class="project-card-media">
+              <img src="assets/covers/task-app.jpg" class="project-card-img" width="960" height="540" loading="lazy"
+                   alt="The Spruce task app's welcome screen">
+            </div>
             <div class="card-body">
-              <h5 class="card-title">Task Management Web App</h5>
+              <h2 class="card-title">
+                <a href="#modalTaskApp" class="stretched-link" data-bs-toggle="modal" data-bs-target="#modalTaskApp">Task Management Web App</a>
+              </h2>
               <p class="card-text">A full-stack household task manager with auth, task tracking, and a shared leaderboard.</p>
+              <ul class="project-tags">
+                <li>Web app</li>
+                <li>SQL</li>
+                <li>Docker</li>
+              </ul>
             </div>
-            <div class="card-footer bg-transparent border-0 d-flex justify-content-end">
-              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalTaskApp">View</button>
-            </div>
-          </div>
+          </article>
         </div>
 
         <!-- Waterbottle Pitch Poster -->
         <div class="col">
-          <div class="card project-card h-100">
+          <article class="card project-card h-100">
+            <div class="project-card-media">
+              <img src="assets/covers/waterbottle-poster.jpg" class="project-card-img" width="960" height="540" loading="lazy"
+                   alt="The Hydrasoft water bottle poster">
+            </div>
             <div class="card-body">
-              <h5 class="card-title">Waterbottle Pitch Poster</h5>
+              <h2 class="card-title">
+                <a href="#modalPoster" class="stretched-link" data-bs-toggle="modal" data-bs-target="#modalPoster">Waterbottle Pitch Poster</a>
+              </h2>
               <p class="card-text">A concept poster pitching a water bottle brand through visual storytelling.</p>
+              <ul class="project-tags">
+                <li>Graphic design</li>
+                <li>Team project</li>
+              </ul>
             </div>
-            <div class="card-footer bg-transparent border-0 d-flex justify-content-end">
-              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalPoster">View</button>
-            </div>
-          </div>
+          </article>
         </div>
 
         <!-- Add more projects here as you go… -->

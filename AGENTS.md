@@ -6,7 +6,7 @@ Guidance for AI coding agents working in this repo.
 
 This is Erasmia Poulassichidis's personal portfolio site, served at **erpoulas.com** (see `CNAME`). It is a small static site built by **GitHub Pages with Jekyll**: every push to `main` rebuilds and redeploys the live site within a minute or two. There is no local build step, no package manager and no test suite.
 
-- **Pages:** `index.html` (home: heading, photo, short intro) and `projects.html` (a grid of project cards; each card's "View" button opens a Bootstrap modal with the project's video, live demo, image carousel or poster).
+- **Pages:** `index.html` (home: heading, photo, short intro) and `projects.html` (a wide featured card for The Mindful Planner, then a grid of project cards with a cover image, title, short description and tags; clicking anywhere on a card opens a Bootstrap modal with the project's video, live demo, image carousel or poster).
 - **Shared pieces:** `_includes/head.html` (meta tags, fonts, Bootstrap, scripts, analytics), `_includes/nav.html` and `_includes/footer.html`. Pages pull them in with `{% include ... %}`. Each page starts with Jekyll front matter (`title:`), which `head.html` uses for the `<title>`.
 - **Stack:** plain HTML, [Bootstrap 5.3](https://getbootstrap.com/docs/5.3/) loaded from a CDN, one stylesheet (`styles.css`) and one script (`script.js`). Analytics: GoatCounter and Umami (both in `head.html`).
 - **Styles:** `styles.css` starts with design tokens (`--brand-blue`, `--bg-cream`, the fonts...). Reuse them instead of hard-coding colours or fonts. Display fonts ("Seriously Nostalgic" and its italic) load from showit.co; body text is Archivo from Google Fonts.
@@ -16,9 +16,11 @@ This is Erasmia Poulassichidis's personal portfolio site, served at **erpoulas.c
 - `_config.yml` keeps repo-only files (`AGENTS.md`, `TASKS.md`) out of the published site. Add any new Markdown or notes file to its `exclude` list, or GitHub Pages will publish it as a page.
 
 ### Adding a project
-1. Add a card to the grid in `projects.html` (copy an existing `.col` block). Keep the description to one or two lines.
-2. Add its modal below the grid, with a unique `id` that matches the card button's `data-bs-target`. Use the same `modal-dialog` classes as the other modals (`modal-lg modal-dialog-centered modal-fullscreen-sm-down`) so it goes full-screen on phones.
-3. Videos and other embeds go in a `.ratio` wrapper with `data-src`. Images get `alt` text and `loading="lazy"`.
+1. Add a card to the grid in `projects.html` (copy an existing `.col` block). Keep the description to one or two lines and give it two or three tags (`.project-tags`): what kind of project it is first (Web app, Animation...), then the main tools.
+2. Give the card a cover image: a 16:9 JPEG, 960×540, in `assets/covers/` (screenshot, video frame or the artwork itself; put portrait images on a blurred copy of themselves, like `waterbottle-poster.jpg`). Add `width`/`height`, `loading="lazy"` and `alt` text.
+3. The card's title link (`.stretched-link`) is what makes the whole card clickable. Its `href` and `data-bs-target` must match the modal's `id`.
+4. Add its modal below the grid, with that unique `id`. Use the same `modal-dialog` classes as the other modals (`modal-lg modal-dialog-centered modal-fullscreen-sm-down`) so it goes full-screen on phones.
+5. Videos and other embeds go in a `.ratio` wrapper with `data-src`. Images get `alt` text and `loading="lazy"`.
 
 ### Screen sizes
 The site must work **and look good** from a 320px-wide phone up to a wide desktop. Bootstrap's breakpoints are used throughout (`sm` 576px, `md` 768px, `lg` 992px, `xl` 1200px). Phone-specific styles are grouped at the bottom of `styles.css`. Hover-only effects go inside `@media (hover: hover)` so they don't stick after a tap on a touchscreen.
