@@ -1,0 +1,6 @@
+# Jekyll settings for GitHub Pages.
+# Keep repo-only notes out of the published site.
+exclude:
+  - AGENTS.md
+  - TASKS.md
+  - CLAUDE.md
