@@ -6,8 +6,8 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Make the whole site work and look good on every screen size, including phones: navbar, home page, project grid, modals, footer, and phones held sideways (done: 4a0f543)
 - [x] Fit the p5.js sketches in the projects popup: they are fixed 400x400 canvases shown in 16:9 boxes, so they sit off-centre on desktop and get cut off on phones (done: d7c1a9b)
 - [x] Redesign the project cards: a cover image on every card, the whole card clickable (no "View" button), short tags under each title, and The Mindful Planner as a wide featured card at the top (done: bfe0cc2)
-- [ ] Make the project cover images sharp: The Mindful Planner's was captured at 1x and looks pixelated, and the others are too small and too compressed for high-resolution screens (claimed: claude-project-cards, 2026-12-03)
-- [ ] Add "Previous / Next" buttons to the project popups so visitors can flip through projects without closing them (claimed: claude-project-cards, 2026-12-03)
+- [x] Make the project cover images sharp: The Mindful Planner's was captured at 1x and looks pixelated, and the others are too small and too compressed for high-resolution screens (done: b7d341b)
+- [x] Add "Previous / Next" buttons to the project popups so visitors can flip through projects without closing them (done: ebcc123)
 
 ## Accessibility
 - [ ] Give the home page profile photo (`assets/me.jpg`) `alt` text
