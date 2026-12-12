@@ -8,7 +8,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Redesign the project cards: a cover image on every card, the whole card clickable (no "View" button), short tags under each title, and The Mindful Planner as a wide featured card at the top (done: bfe0cc2)
 - [x] Make the project cover images sharp: The Mindful Planner's was captured at 1x and looks pixelated, and the others are too small and too compressed for high-resolution screens (done: b7d341b)
 - [x] Add "Previous / Next" buttons to the project popups so visitors can flip through projects without closing them (done: ebcc123)
-- [x] Update The Mindful Planner cover image to show the app's new design (done: 27edf60)
+- [x] Update The Mindful Planner cover image to show the app's new design (done: 0e9401f)
 
 ## Accessibility
 - [ ] Give the home page profile photo (`assets/me.jpg`) `alt` text
