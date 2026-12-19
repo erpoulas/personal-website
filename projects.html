@@ -591,15 +591,40 @@ title: Projects by Erasmia
     </div>
     </div>
 
-    <!-- Task app modal: image carousel of screens -->
+    <!-- Task app modal: live demo embed, then an image carousel of screens -->
     <div class="modal fade" id="modalTaskApp" tabindex="-1" aria-hidden="true">
-      <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+      <div class="modal-dialog modal-xl modal-dialog-centered modal-fullscreen-sm-down">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Household Task Management Web App — Screens</h5>
+            <h5 class="modal-title">Household Task Management Web App</h5>
             <button class="btn-close" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body text-center">
+            <div class="ratio ratio-16x9 ratio-demo mb-2">
+              <iframe data-src="https://roommate-app-flax.vercel.app/demo" title="The Spruce demo"></iframe>
+            </div>
+            <p class="text-end mb-3">
+              <small><a href="https://roommate-app-flax.vercel.app/demo" target="_blank" rel="noopener">Open the demo in a new tab ↗</a></small>
+            </p>
+
+            <p class="text-start">
+                Spruce is a gamified chore app that keeps roommates fair. We made it as a
+                group project to cut down on fights about cleaning in college homes, and I
+                did the coding.
+            </p>
+            <p class="text-start">
+                Finishing a chore earns karma, and each week the person in last place owes
+                the winner a reward, like buying drinks. It also has repeating chores, a
+                shared calendar for guests and rent, reminders, and hearts for taking time off.
+            </p>
+            <p class="text-start">
+                Built with Node.js, Express, PostgreSQL, Handlebars, Bootstrap and Docker,
+                and hosted on Vercel and Neon.
+            </p>
+            <p class="text-start">
+                github repo: <a href="https://github.com/erpoulas/RoommateApp.git">github.com/erpoulas/RoommateApp.git</a>
+            </p>
+
             <div id="carouselTaskApp" class="carousel carousel-light slide" data-bs-ride="carousel">
               <div class="carousel-inner">
                 <div class="carousel-item active">
@@ -644,23 +669,6 @@ title: Projects by Erasmia
                 <span class="visually-hidden">Next</span>
               </button>
             </div>
-
-            <p class="text-start">
-                Spruce is a gamified chore app that keeps roommates fair. We made it as a
-                group project to cut down on fights about cleaning in college homes, and I
-                did the coding.
-            </p>
-            <p class="text-start">
-                Finishing a chore earns karma, and each week the person in last place owes
-                the winner a reward, like buying drinks. It also has repeating chores, a
-                shared calendar for guests and rent, reminders, and hearts for taking time off.
-            </p>
-            <p class="text-start">
-                Built with Node.js, Express, PostgreSQL, Handlebars, Bootstrap and Docker.
-            </p>
-            <p class="text-start">
-                github repo: <a href="https://github.com/erpoulas/RoommateApp.git">github.com/erpoulas/RoommateApp.git</a>
-            </p>
           </div>
         </div>
       </div>
