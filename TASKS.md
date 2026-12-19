@@ -15,6 +15,8 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Update The Mindful Planner's repo link to the renamed repo (done: 81f3d0b)
 - [x] Add photos of the finished ottoman to its popup (done: 5333233)
 - [x] Turn the espresso cups into 3D models you can rotate, and drop the Heart cup (done: 1b92b8c)
+- [x] Go back to still images for the espresso cups (the 3D models were removed) (done: 1830f64)
+- [x] Add Relay, the CS capstone project (done: da0a32a)
 - [x] Put the two animations first in the project grid (done: 9d5d5c6)
 - [ ] Maybe later: add Galton VR
 
