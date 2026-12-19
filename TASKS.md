@@ -19,7 +19,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Add Relay, the CS capstone project (done: da0a32a)
 - [x] Put the two animations first in the project grid (done: 9d5d5c6)
 - [x] Show the new design of the Spruce task app: cover, screenshots and description (done: c7d5fb6)
-- [ ] Add the Spruce live demo to its popup once the app is online
+- [ ] Add the Spruce live demo to its popup once the app is online (claimed: claude-code, 2026-12-19)
 - [ ] Maybe later: add Galton VR
 
 ## Accessibility
