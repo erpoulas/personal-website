@@ -74,6 +74,26 @@ title: Projects by Erasmia
           </article>
         </div>
 
+        <!-- Trojan Horsey (Mario Kart-style kart) -->
+        <div class="col">
+          <article class="card project-card h-100">
+            <div class="project-card-media">
+              <img src="assets/covers/trojan-horsey.jpg" class="project-card-img" width="1440" height="810" loading="lazy"
+                   alt="A wooden Trojan Horse kart on wheels with a bunch of colorful balloons">
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">
+                <a href="#modalTrojanHorsey" class="stretched-link" data-bs-toggle="modal" data-bs-target="#modalTrojanHorsey">Trojan Horsey</a>
+              </h2>
+              <p class="card-text">A Mario Kart-inspired kart: a wooden Trojan Horse on wheels, with balloons for a glider.</p>
+              <ul class="project-tags">
+                <li>3D modeling</li>
+                <li>Blender</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
         <!-- Blender Animations -->
         <div class="col">
           <article class="card project-card h-100">
@@ -265,6 +285,66 @@ title: Projects by Erasmia
               the rounded sides, and sewed the prototype from thrifted fabric with
               stuffing reused from old pillows. Next time, I'd make a removable
               cover that can be washed and use a firmer filling.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trojan Horsey modal: image carousel -->
+    <div class="modal fade" id="modalTrojanHorsey" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Trojan Horsey</h5>
+            <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body text-center">
+            <div id="carouselTrojanHorsey" class="carousel carousel-light slide" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="assets/trojan_horsey/front.jpg" class="d-block w-100" width="1440" height="810" alt="Trojan Horse kart seen from the front, with balloons tied behind the seat" loading="lazy">
+                  <div class="carousel-caption"><small>Front</small></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/trojan_horsey/side.jpg" class="d-block w-100" width="1440" height="810" alt="Side view of the kart, with the steering wheel behind the horse&#39;s neck" loading="lazy">
+                  <div class="carousel-caption"><small>Side</small></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/trojan_horsey/rear.jpg" class="d-block w-100" width="1440" height="810" alt="Trojan Horse kart seen from behind" loading="lazy">
+                  <div class="carousel-caption"><small>Rear</small></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/trojan_horsey/cockpit.jpg" class="d-block w-100" width="1440" height="810" alt="Close-up of the wooden seat, steering wheel and balloon strings" loading="lazy">
+                  <div class="carousel-caption"><small>Cockpit</small></div>
+                </div>
+              </div>
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselTrojanHorsey" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Front"></button>
+                <button type="button" data-bs-target="#carouselTrojanHorsey" data-bs-slide-to="1" aria-label="Side"></button>
+                <button type="button" data-bs-target="#carouselTrojanHorsey" data-bs-slide-to="2" aria-label="Rear"></button>
+                <button type="button" data-bs-target="#carouselTrojanHorsey" data-bs-slide-to="3" aria-label="Cockpit"></button>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#carouselTrojanHorsey" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#carouselTrojanHorsey" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+
+            <p class="text-start">
+              A Mario Kart-inspired kart modeled in Blender. A wooden horse on a
+              rolling platform already made sense with wheels, and a bundle of
+              balloons stands in for the glider, a nod to the horse being a "gift"
+              to the Trojans.
+            </p>
+            <p class="text-start">
+              I shaped the body with loop cuts and mirroring, swept the neck along a
+              curve, and used Blender's Freestyle outlines to get closer to the
+              Mario Kart look.
             </p>
           </div>
         </div>
