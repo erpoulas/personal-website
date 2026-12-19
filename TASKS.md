@@ -18,6 +18,8 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Go back to still images for the espresso cups (the 3D models were removed) (done: 1830f64)
 - [x] Add Relay, the CS capstone project (done: da0a32a)
 - [x] Put the two animations first in the project grid (done: 9d5d5c6)
+- [ ] Show the new design of the Spruce task app: cover, screenshots and description (claimed: claude-code, 2026-12-19)
+- [ ] Add the Spruce live demo to its popup once the app is online
 - [ ] Maybe later: add Galton VR
 
 ## Accessibility
