@@ -10,9 +10,15 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Add "Previous / Next" buttons to the project popups so visitors can flip through projects without closing them (done: ebcc123)
 - [x] Update The Mindful Planner cover image to show the app's new design (done: 0e9401f)
 
+## Projects
+- [x] Add three projects from the Form class: Stackable Pillow Ottoman, Trojan Horsey and the espresso cups (done: 4dcbb40, d49ca76, f6d06cf)
+- [x] Update The Mindful Planner's repo link to the renamed repo (done: 81f3d0b)
+- [ ] Add photos of the finished ottoman to its popup
+- [ ] Maybe later: add Galton VR
+
 ## Accessibility
 - [ ] Give the home page profile photo (`assets/me.jpg`) `alt` text
-- [ ] Fix the task app carousel's image `alt` text: most slides are labelled "Dashboard" or "Analytics" instead of the screen they show
+- [x] Fix the task app carousel's image `alt` text: most slides are labelled "Dashboard" or "Analytics" instead of the screen they show (done: 58cbfee)
 - [ ] Give the footer's GitHub and LinkedIn icon buttons accessible names (`aria-label`)
 - [ ] Give the modal close buttons accessible names (`aria-label="Close"`)
 
