@@ -381,9 +381,7 @@ title: Projects by Erasmia
       </div>
     </div>
 
-    <!-- Cups modal: a carousel of 3D models you can rotate. Each image shows
-         until its model loads (see script.js), or if 3D isn't available.
-         Auto-play and swiping are off so they don't fight with rotating. -->
+    <!-- Cups modal: image carousel -->
     <div class="modal fade" id="modalCups" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
         <div class="modal-content">
@@ -392,55 +390,34 @@ title: Projects by Erasmia
             <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body text-center">
-            <div id="carouselCups" class="carousel carousel-light slide" data-bs-interval="false" data-bs-touch="false" data-bs-keyboard="false">
+            <div id="carouselCups" class="carousel carousel-light slide" data-bs-ride="carousel">
               <div class="carousel-inner">
                 <div class="carousel-item active">
-                  <model-viewer class="cup-model" data-src="assets/cups/donut-stack.glb" alt="3D model of a mug shaped like stacked donuts, with a finger loop for each one"
-                                loading="eager" camera-controls touch-action="pan-y" camera-orbit="30deg 68deg auto" shadow-intensity="0.6">
-                    <img slot="poster" src="assets/cups/donut-stack.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a mug shaped like stacked donuts, with a finger loop for each one" loading="lazy">
-                  </model-viewer>
+                  <img src="assets/cups/donut-stack.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a mug shaped like stacked donuts, with a finger loop for each one" loading="lazy">
                   <div class="carousel-caption"><small>The Donut Stack</small></div>
                 </div>
                 <div class="carousel-item">
-                  <model-viewer class="cup-model" data-src="assets/cups/brass-knuckle.glb" alt="3D model of a tall narrow cup with four finger rings for a handle"
-                                loading="eager" camera-controls touch-action="pan-y" camera-orbit="30deg 68deg auto" shadow-intensity="0.6">
-                    <img slot="poster" src="assets/cups/brass-knuckle.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a tall narrow cup with four finger rings for a handle" loading="lazy">
-                  </model-viewer>
+                  <img src="assets/cups/brass-knuckle.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a tall narrow cup with four finger rings for a handle" loading="lazy">
                   <div class="carousel-caption"><small>The Brass Knuckle</small></div>
                 </div>
                 <div class="carousel-item">
-                  <model-viewer class="cup-model" data-src="assets/cups/big-and-little.glb" alt="3D model of a half-sphere cup with a small ball for a handle"
-                                loading="eager" camera-controls touch-action="pan-y" camera-orbit="30deg 68deg auto" shadow-intensity="0.6">
-                    <img slot="poster" src="assets/cups/big-and-little.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a half-sphere cup with a small ball for a handle" loading="lazy">
-                  </model-viewer>
+                  <img src="assets/cups/big-and-little.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a half-sphere cup with a small ball for a handle" loading="lazy">
                   <div class="carousel-caption"><small>Big and Little</small></div>
                 </div>
                 <div class="carousel-item">
-                  <model-viewer class="cup-model" data-src="assets/cups/chalice-cone.glb" alt="3D model of a square, cone-shaped cup with a long straight handle"
-                                loading="eager" camera-controls touch-action="pan-y" camera-orbit="30deg 68deg auto" shadow-intensity="0.6">
-                    <img slot="poster" src="assets/cups/chalice-cone.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a square, cone-shaped cup with a long straight handle" loading="lazy">
-                  </model-viewer>
+                  <img src="assets/cups/chalice-cone.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a square, cone-shaped cup with a long straight handle" loading="lazy">
                   <div class="carousel-caption"><small>The Chalice Cone</small></div>
                 </div>
                 <div class="carousel-item">
-                  <model-viewer class="cup-model" data-src="assets/cups/classic-tulip.glb" alt="3D model of a rounded cup on a small foot with a curved handle"
-                                loading="eager" camera-controls touch-action="pan-y" camera-orbit="30deg 68deg auto" shadow-intensity="0.6">
-                    <img slot="poster" src="assets/cups/classic-tulip.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a rounded cup on a small foot with a curved handle" loading="lazy">
-                  </model-viewer>
+                  <img src="assets/cups/classic-tulip.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a rounded cup on a small foot with a curved handle" loading="lazy">
                   <div class="carousel-caption"><small>Classic Tulip</small></div>
                 </div>
                 <div class="carousel-item">
-                  <model-viewer class="cup-model" data-src="assets/cups/pixel-block.glb" alt="3D model of a blocky, stepped mug that looks pixelated"
-                                loading="eager" camera-controls touch-action="pan-y" camera-orbit="30deg 68deg auto" shadow-intensity="0.6">
-                    <img slot="poster" src="assets/cups/pixel-block.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a blocky, stepped mug that looks pixelated" loading="lazy">
-                  </model-viewer>
+                  <img src="assets/cups/pixel-block.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a blocky, stepped mug that looks pixelated" loading="lazy">
                   <div class="carousel-caption"><small>The Pixel Block</small></div>
                 </div>
                 <div class="carousel-item">
-                  <model-viewer class="cup-model" data-src="assets/cups/lily-pad.glb" alt="3D model of a flower-shaped cup with two leaves for handles"
-                                loading="eager" camera-controls touch-action="pan-y" camera-orbit="30deg 68deg auto" shadow-intensity="0.6">
-                    <img slot="poster" src="assets/cups/lily-pad.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a flower-shaped cup with two leaves for handles" loading="lazy">
-                  </model-viewer>
+                  <img src="assets/cups/lily-pad.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a flower-shaped cup with two leaves for handles" loading="lazy">
                   <div class="carousel-caption"><small>The Lily Pad</small></div>
                 </div>
               </div>
@@ -462,8 +439,6 @@ title: Projects by Erasmia
                 <span class="visually-hidden">Next</span>
               </button>
             </div>
-
-            <p class="mb-3"><small>Drag a cup to rotate it. Scroll or pinch to zoom.</small></p>
 
             <p class="text-start">
               A set of seven espresso cups modeled in Blender, each one playing with

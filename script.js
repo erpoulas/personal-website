@@ -36,30 +36,6 @@ document.querySelectorAll('.modal').forEach((modal) => {
   });
 });
 
-// Loads the 3D viewer the first time a modal with models opens, then each
-// model as its slide comes up, so visitors only download what they look at.
-const MODEL_VIEWER_URL = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js';
-
-document.querySelectorAll('.modal').forEach((modal) => {
-  if (!modal.querySelector('model-viewer[data-src]')) return;
-
-  const loadActiveModel = () => {
-    const model = modal.querySelector('.carousel-item.active model-viewer[data-src]');
-    if (!model) return;
-    model.src = model.dataset.src;
-    model.removeAttribute('data-src');
-    model.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  };
-
-  modal.addEventListener('shown.bs.modal', () => {
-    // If the viewer can't load, the images simply stay in place.
-    import(MODEL_VIEWER_URL).then(loadActiveModel, () => {});
-  });
-  modal.addEventListener('slid.bs.carousel', () => {
-    if (customElements.get('model-viewer')) loadActiveModel();
-  });
-});
-
 // Adds "Previous / Next" buttons to the bottom of each project modal, in
 // the order the cards appear on the page (wrapping round at the ends), so
 // a new card joins the sequence without touching any modal. The buttons

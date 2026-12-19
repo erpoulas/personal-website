@@ -437,16 +437,6 @@ a {
   border-radius: 50%;
 }
 
-/* 3D cup models: the same size and background as the images they replace */
-.cup-model {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  background-color: #ebedfb;
-  --progress-bar-color: transparent; /* the image already covers the wait */
-}
-
 /* ===== p5.js sketches (modal) =====
    The sketches draw on a fixed 400x400 canvas, so the iframe is always
    rendered at that size and scaled as a whole (--sketch-scale, set by
