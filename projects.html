@@ -200,13 +200,13 @@ title: Projects by Erasmia
           <article class="card project-card h-100">
             <div class="project-card-media">
               <img src="assets/covers/task-app.jpg" class="project-card-img" width="1440" height="810" loading="lazy"
-                   alt="The Spruce task app's welcome screen">
+                   alt="Three phone screens from the Spruce chore app: the task list, the household and the weekly round-up">
             </div>
             <div class="card-body">
               <h2 class="card-title">
                 <a href="#modalTaskApp" class="stretched-link" data-bs-toggle="modal" data-bs-target="#modalTaskApp">Task Management Web App</a>
               </h2>
-              <p class="card-text">A full-stack household task manager with auth, task tracking, and a shared leaderboard.</p>
+              <p class="card-text">Spruce, a gamified chore app for roommates, with karma, a shared calendar and weekly winners.</p>
               <ul class="project-tags">
                 <li>Web app</li>
                 <li>SQL</li>
@@ -600,35 +600,40 @@ title: Projects by Erasmia
             <button class="btn-close" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body text-center">
-            <div id="carouselTaskApp" class="carousel slide" data-bs-ride="carousel">
+            <div id="carouselTaskApp" class="carousel carousel-light slide" data-bs-ride="carousel">
               <div class="carousel-inner">
                 <div class="carousel-item active">
-                  <img src="assets/roommate_app/welcome_page.png" class="d-block w-100" alt="Welcome screen" loading="lazy">
-                  <div class="carousel-caption"><small>Welcome</small></div>
+                  <img src="assets/roommate_app/home.jpg" class="d-block w-100" width="1440" height="810" alt="The home screen, with everyone in the household, your karma and buttons to each part of the app" loading="lazy">
+                  <div class="carousel-caption"><small>Home</small></div>
                 </div>
                 <div class="carousel-item">
-                  <img src="assets/roommate_app/group_registration.png" class="d-block w-100" alt="Group registration screen" loading="lazy">
-                  <div class="carousel-caption"><small>Group Registration</small></div>
-                </div>
-                <div class="carousel-item">
-                  <img src="assets/roommate_app/household_page.png" class="d-block w-100" alt="Household screen" loading="lazy">
-                  <div class="carousel-caption"><small>Household</small></div>
-                </div>
-                <div class="carousel-item">
-                  <img src="assets/roommate_app/tasks_page.png" class="d-block w-100" alt="Tasks screen" loading="lazy">
+                  <img src="assets/roommate_app/tasks.jpg" class="d-block w-100" width="1440" height="810" alt="The task list, with two chores up for grabs and a button to share them out at random" loading="lazy">
                   <div class="carousel-caption"><small>Tasks</small></div>
                 </div>
                 <div class="carousel-item">
-                  <img src="assets/roommate_app/leaderboard_page.png" class="d-block w-100" alt="Leaderboard screen" loading="lazy">
+                  <img src="assets/roommate_app/calendar.jpg" class="d-block w-100" width="1440" height="810" alt="A month of chores, guests and rent on the shared calendar" loading="lazy">
+                  <div class="carousel-caption"><small>Group Calendar</small></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/roommate_app/roundup.jpg" class="d-block w-100" width="1440" height="810" alt="The weekly round-up: Theo is in last place and buys drinks for Maya, who is in the lead" loading="lazy">
+                  <div class="carousel-caption"><small>Weekly Round-up</small></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/roommate_app/hearts.jpg" class="d-block w-100" width="1440" height="810" alt="The account page, with three hearts to use for exam days, trips or sick days" loading="lazy">
+                  <div class="carousel-caption"><small>Hearts</small></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/roommate_app/leaderboard.jpg" class="d-block w-100" width="1440" height="810" alt="Four roommates ranked by karma, from 500 to 200" loading="lazy">
                   <div class="carousel-caption"><small>Leaderboard</small></div>
                 </div>
               </div>
               <div class="carousel-indicators">
-                <button type="button" data-bs-target="#carouselTaskApp" data-bs-slide-to="0" class="active"></button>
-                <button type="button" data-bs-target="#carouselTaskApp" data-bs-slide-to="1"></button>
-                <button type="button" data-bs-target="#carouselTaskApp" data-bs-slide-to="2"></button>
-                <button type="button" data-bs-target="#carouselTaskApp" data-bs-slide-to="3"></button>
-                <button type="button" data-bs-target="#carouselTaskApp" data-bs-slide-to="4"></button>
+                <button type="button" data-bs-target="#carouselTaskApp" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Home"></button>
+                <button type="button" data-bs-target="#carouselTaskApp" data-bs-slide-to="1" aria-label="Tasks"></button>
+                <button type="button" data-bs-target="#carouselTaskApp" data-bs-slide-to="2" aria-label="Group Calendar"></button>
+                <button type="button" data-bs-target="#carouselTaskApp" data-bs-slide-to="3" aria-label="Weekly Round-up"></button>
+                <button type="button" data-bs-target="#carouselTaskApp" data-bs-slide-to="4" aria-label="Hearts"></button>
+                <button type="button" data-bs-target="#carouselTaskApp" data-bs-slide-to="5" aria-label="Leaderboard"></button>
               </div>
               <button class="carousel-control-prev" type="button" data-bs-target="#carouselTaskApp" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon"></span>
@@ -641,8 +646,17 @@ title: Projects by Erasmia
             </div>
 
             <p class="text-start">
-                A full-stack household task manager with auth, task tracking, and a
-                shared leaderboard. Built with Bootstrap, Handlebars, SQL, and Docker.
+                Spruce is a gamified chore app that keeps roommates fair. We made it as a
+                group project to cut down on fights about cleaning in college homes, and I
+                did the coding.
+            </p>
+            <p class="text-start">
+                Finishing a chore earns karma, and each week the person in last place owes
+                the winner a reward, like buying drinks. It also has repeating chores, a
+                shared calendar for guests and rent, reminders, and hearts for taking time off.
+            </p>
+            <p class="text-start">
+                Built with Node.js, Express, PostgreSQL, Handlebars, Bootstrap and Docker.
             </p>
             <p class="text-start">
                 github repo: <a href="https://github.com/erpoulas/RoommateApp.git">github.com/erpoulas/RoommateApp.git</a>
