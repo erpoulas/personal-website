@@ -94,6 +94,26 @@ title: Projects by Erasmia
           </article>
         </div>
 
+        <!-- Espresso cups -->
+        <div class="col">
+          <article class="card project-card h-100">
+            <div class="project-card-media">
+              <img src="assets/covers/cups.jpg" class="project-card-img" width="1440" height="810" loading="lazy"
+                   alt="Six of the 3D modeled cups, including a stack of donuts and a pixelated mug">
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">
+                <a href="#modalCups" class="stretched-link" data-bs-toggle="modal" data-bs-target="#modalCups">Eight Espresso Cups</a>
+              </h2>
+              <p class="card-text">Eight playful takes on the espresso cup, from a stack of donuts to a lily pad.</p>
+              <ul class="project-tags">
+                <li>3D modeling</li>
+                <li>Blender</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
         <!-- Blender Animations -->
         <div class="col">
           <article class="card project-card h-100">
@@ -345,6 +365,82 @@ title: Projects by Erasmia
               I shaped the body with loop cuts and mirroring, swept the neck along a
               curve, and used Blender's Freestyle outlines to get closer to the
               Mario Kart look.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cups modal: image carousel -->
+    <div class="modal fade" id="modalCups" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Eight Espresso Cups</h5>
+            <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body text-center">
+            <div id="carouselCups" class="carousel carousel-light slide" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="assets/cups/donut-stack.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a mug shaped like stacked donuts, with a finger loop for each one" loading="lazy">
+                  <div class="carousel-caption"><small>The Donut Stack</small></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/cups/brass-knuckle.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a tall narrow cup with four finger rings for a handle" loading="lazy">
+                  <div class="carousel-caption"><small>The Brass Knuckle</small></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/cups/heart.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a heart-shaped cup with a heart-shaped handle" loading="lazy">
+                  <div class="carousel-caption"><small>The Heart</small></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/cups/big-and-little.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a half-sphere cup with a small ball for a handle" loading="lazy">
+                  <div class="carousel-caption"><small>Big and Little</small></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/cups/chalice-cone.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a square, cone-shaped cup with a long straight handle" loading="lazy">
+                  <div class="carousel-caption"><small>The Chalice Cone</small></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/cups/classic-tulip.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a rounded cup on a small foot with a curved handle" loading="lazy">
+                  <div class="carousel-caption"><small>Classic Tulip</small></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/cups/pixel-block.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a blocky, stepped mug that looks pixelated" loading="lazy">
+                  <div class="carousel-caption"><small>The Pixel Block</small></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/cups/lily-pad.jpg" class="d-block w-100" width="1440" height="810" alt="Side and top views of a flower-shaped cup with two leaves for handles" loading="lazy">
+                  <div class="carousel-caption"><small>The Lily Pad</small></div>
+                </div>
+              </div>
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselCups" data-bs-slide-to="0" class="active" aria-current="true" aria-label="The Donut Stack"></button>
+                <button type="button" data-bs-target="#carouselCups" data-bs-slide-to="1" aria-label="The Brass Knuckle"></button>
+                <button type="button" data-bs-target="#carouselCups" data-bs-slide-to="2" aria-label="The Heart"></button>
+                <button type="button" data-bs-target="#carouselCups" data-bs-slide-to="3" aria-label="Big and Little"></button>
+                <button type="button" data-bs-target="#carouselCups" data-bs-slide-to="4" aria-label="The Chalice Cone"></button>
+                <button type="button" data-bs-target="#carouselCups" data-bs-slide-to="5" aria-label="Classic Tulip"></button>
+                <button type="button" data-bs-target="#carouselCups" data-bs-slide-to="6" aria-label="The Pixel Block"></button>
+                <button type="button" data-bs-target="#carouselCups" data-bs-slide-to="7" aria-label="The Lily Pad"></button>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#carouselCups" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#carouselCups" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+
+            <p class="text-start">
+              A set of eight espresso cups modeled in Blender, each one playing with
+              what a cup and its handle can be. Some are simple, like Big and Little,
+              with a ball for a handle and a small dent for your thumb. Others were
+              experiments, like the blocky Pixel Block, made with the Remesh
+              modifier, and the Lily Pad, with leaf handles shaped in sculpt mode.
             </p>
           </div>
         </div>
