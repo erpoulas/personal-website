@@ -423,6 +423,20 @@ a {
   background-color: var(--brand-blue);
 }
 
+/* Carousels of images on a light background: Bootstrap's white arrows would
+   disappear, so they sit on a brand-blue circle. */
+.carousel-light .carousel-control-prev,
+.carousel-light .carousel-control-next {
+  opacity: 0.9;
+}
+
+.carousel-light .carousel-control-prev-icon,
+.carousel-light .carousel-control-next-icon {
+  background-color: var(--brand-blue);
+  background-size: 50%;
+  border-radius: 50%;
+}
+
 /* ===== p5.js sketches (modal) =====
    The sketches draw on a fixed 400x400 canvas, so the iframe is always
    rendered at that size and scaled as a whole (--sketch-scale, set by
