@@ -13,7 +13,9 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 ## Projects
 - [x] Add three projects from the Form class: Stackable Pillow Ottoman, Trojan Horsey and the espresso cups (done: 4dcbb40, d49ca76, f6d06cf)
 - [x] Update The Mindful Planner's repo link to the renamed repo (done: 81f3d0b)
-- [ ] Add photos of the finished ottoman to its popup
+- [x] Add photos of the finished ottoman to its popup (done: 5333233)
+- [x] Turn the espresso cups into 3D models you can rotate, and drop the Heart cup (done: 1b92b8c)
+- [x] Put the two animations first in the project grid (done: 9d5d5c6)
 - [ ] Maybe later: add Galton VR
 
 ## Accessibility
