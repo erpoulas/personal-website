@@ -395,6 +395,13 @@ a {
   }
 }
 
+/* Tablets held upright: the pop-up is narrow, so the Galton board needs the same tall shape as on phones */
+@media (max-width: 991.98px) and (orientation: portrait) {
+  #modalGalton .ratio-demo {
+    --bs-aspect-ratio: 150%;
+  }
+}
+
 /* ===== Modal carousels ===== */
 .carousel-item img {
   width: 100%;

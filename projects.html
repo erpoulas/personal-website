@@ -216,6 +216,27 @@ title: Projects by Erasmia
           </article>
         </div>
 
+        <!-- Galton Board -->
+        <div class="col">
+          <article class="card project-card h-100">
+            <div class="project-card-media">
+              <img src="assets/covers/galton-board.jpg" class="project-card-img" width="1440" height="810" loading="lazy"
+                   alt="A 3D classroom with a wooden Galton board, colorful balls piled into a bell curve, and an equation in chalk">
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">
+                <a href="#modalGalton" class="stretched-link" data-bs-toggle="modal" data-bs-target="#modalGalton">3D Galton Board</a>
+              </h2>
+              <p class="card-text">A 3D classroom where students pull a lever, drop hundreds of balls and find out why chance makes a bell curve.</p>
+              <ul class="project-tags">
+                <li>Interactive lesson</li>
+                <li>three.js</li>
+                <li>WebXR</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
         <!-- Waterbottle Pitch Poster -->
         <div class="col">
           <article class="card project-card h-100">
@@ -669,6 +690,48 @@ title: Projects by Erasmia
                 <span class="visually-hidden">Next</span>
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Galton board modal: the live board -->
+    <div class="modal fade" id="modalGalton" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered modal-fullscreen-sm-down">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">3D Galton Board</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body text-center">
+            <div class="ratio ratio-16x9 ratio-demo mb-2">
+              <iframe data-src="https://erpoulas.github.io/galton-vr/" title="3D Galton board"></iframe>
+            </div>
+            <p class="text-end mb-3">
+              <small><a href="https://erpoulas.github.io/galton-vr/" target="_blank" rel="noopener">Open the board in a new tab ↗</a></small>
+            </p>
+
+            <p class="text-start">
+                An interactive classroom that teaches middle and high school students about
+                probability. Every peg sends a ball left or right by chance, yet the piles keep
+                making a bell curve, because far more paths lead to the middle.
+            </p>
+
+            <p class="text-start">
+                Students can pull the lever to pour the balls, slide the beads on the abacus to
+                change the board, and compare what the math expects with what really happened. A
+                guided tour on the blackboard builds up to the binomial equation and the Central
+                Limit Theorem.
+            </p>
+
+            <p class="text-start">
+                I built it with three.js for the 3D and the Rapier physics engine. It runs on
+                laptops and phones, and has a VR mode for headsets.
+            </p>
+
+            <p class="text-start mb-0">
+              <a href="https://github.com/erpoulas/galton-vr" target="_blank" rel="noopener">View the code on GitHub</a>
+            </p>
           </div>
         </div>
       </div>
