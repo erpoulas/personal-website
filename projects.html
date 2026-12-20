@@ -8,7 +8,7 @@ description: "Web apps, animations, 3D and fabrication projects by Erasmia Poula
   <head>
     {% include head.html %}
     <!-- Without JavaScript, every project is simply shown below the grid -->
-    <noscript><style>.project-view, .project { display: block !important; } .project-picker, .badge-filter { display: none; }</style></noscript>
+    <noscript><style>.project-view, .project { display: block !important; } .project-picker, .project-steps, .badge-filter { display: none; }</style></noscript>
   </head>
 
   <body>
@@ -59,6 +59,12 @@ description: "Web apps, animations, 3D and fabrication projects by Erasmia Poula
         </nav>
 
         <div>
+          <!-- script.js fills in the names of the projects on either side -->
+          <nav class="project-steps" aria-label="Previous and next project">
+            <a id="previous-project" href="#"><span class="project-step-arrow" aria-hidden="true">←</span><span class="visually-hidden">Previous project: </span><span class="project-step-name"></span></a>
+            <a id="next-project" href="#"><span class="visually-hidden">Next project: </span><span class="project-step-name"></span><span class="project-step-arrow" aria-hidden="true">→</span></a>
+          </nav>
+
           {% for project in site.data.projects %}
           {% include project.html project=project %}
           {% endfor %}

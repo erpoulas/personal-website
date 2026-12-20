@@ -55,6 +55,23 @@ function closeProject() {
   openProject = null;
 }
 
+// Points the previous and next links at the projects on either side of the open
+// one, skipping any the chosen badge hides and going round at both ends.
+function updateProjectSteps() {
+  const items = [...projectView.querySelectorAll('.project-picker li')];
+  const current = items.findIndex((item) => item.querySelector('a').hash === `#${openProject.id}`);
+  const after = [...items.slice(current + 1), ...items.slice(0, current)].filter((item) => !item.hidden);
+  projectView.querySelector('.project-steps').hidden = after.length === 0;
+  if (after.length === 0) return;
+
+  const pointTo = (step, item) => {
+    step.href = item.querySelector('a').hash;
+    step.querySelector('.project-step-name').textContent = item.textContent.trim();
+  };
+  pointTo(document.getElementById('previous-project'), after[after.length - 1]);
+  pointTo(document.getElementById('next-project'), after[0]);
+}
+
 function showProject(project) {
   const cameFromList = !projectList.hidden;
   if (cameFromList) listScroll = window.scrollY;
@@ -71,6 +88,7 @@ function showProject(project) {
     if (link.hash === `#${project.id}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
+  updateProjectSteps();
 
   // Start at the top of the new project, without jumping past it if the
   // visitor is already above that point.
@@ -109,6 +127,7 @@ function filterByBadge(badge) {
   document.querySelectorAll('.badge-button').forEach((button) => {
     button.setAttribute('aria-pressed', button.dataset.badge === badge);
   });
+  if (openProject) updateProjectSteps();
   const count = projectList.querySelectorAll('[data-badges]:not([hidden])').length;
   document.getElementById('badge-count').textContent = `Showing ${count} projects`;
 }

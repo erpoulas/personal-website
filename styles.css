@@ -430,6 +430,37 @@ a {
   font-size: 1.3rem;
 }
 
+/* Links to the projects on either side, above the open project's title */
+.project-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 1.25rem; /* lines up with the Back link */
+}
+
+.project-steps a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0; /* lets a long name shorten instead of overflowing */
+  min-height: 44px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.project-step-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display-italic);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.project-step-arrow {
+  font-size: 1.3rem;
+}
+
 .project {
   scroll-margin-top: 14rem; /* shared links scroll here; this keeps the title and small grid in view */
 }
@@ -437,7 +468,7 @@ a {
 .project h1 {
   font-size: clamp(46px, 2rem + 3.4vw, 88px);
   line-height: 0.98;
-  margin: 1.1rem 0 0.6rem;
+  margin: 0.6rem 0 0.6rem;
 }
 
 .project h1:focus {
@@ -673,6 +704,19 @@ a {
   .project-picker {
     grid-template-columns: repeat(7, minmax(0, 1fr));
   }
+
+  .project-steps {
+    gap: 1rem;
+    padding-top: 0.5rem;
+  }
+
+  .project-steps a {
+    gap: 0.4rem;
+  }
+
+  .project-step-name {
+    font-size: 1.15rem;
+  }
 }
 
 @media (max-height: 500px) {
@@ -694,7 +738,8 @@ a {
     box-shadow: 0 0 0 3px var(--brand-blue);
   }
 
-  .project-picker-back:hover {
+  .project-picker-back:hover,
+  .project-steps a:hover .project-step-name {
     text-decoration: underline;
     text-decoration-thickness: 1px;
   }
@@ -887,6 +932,7 @@ a {
   .site-footer,
   .skip-link,
   .project-picker,
+  .project-steps,
   .badge-filter,
   .project-frame,
   .project-frame-link,
