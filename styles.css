@@ -412,17 +412,22 @@ a {
   box-shadow: 0 0 0 3px var(--brand-blue);
 }
 
-.project-picker-close {
-  display: flex;
+.project-picker-back {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  margin-bottom: 1rem;
-  border: 1.5px solid var(--brand-blue);
-  border-radius: 2rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display-italic);
   font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1;
   text-decoration: none;
+}
+
+.project-picker-back span {
+  font-family: var(--font-body);
+  font-size: 1.3rem;
 }
 
 .project {
@@ -590,7 +595,7 @@ a {
 
   .project-picker ul,
   .project-picker li {
-    display: contents; /* lets the pictures share the close button's grid */
+    display: contents; /* lets the pictures share the Back link's grid */
   }
 
   /* One line above the pictures, which slides sideways if it doesn't fit */
@@ -604,12 +609,24 @@ a {
     scrollbar-width: none;
   }
 
-  .project-picker img,
-  .project-picker-close {
+  .project-picker img {
     aspect-ratio: 1;
-    min-height: 0;
     margin: 0;
     border-radius: 0.4rem;
+  }
+
+  /* Fills the first square of the strip, with the arrow above the word */
+  .project-picker-back {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    min-height: 0;
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .project-picker-back span {
+    font-size: 1rem;
   }
 
   .project-picker-name {
@@ -677,9 +694,9 @@ a {
     box-shadow: 0 0 0 3px var(--brand-blue);
   }
 
-  .project-picker-close:hover {
-    background-color: var(--brand-blue);
-    color: #fff;
+  .project-picker-back:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
   }
 }
 

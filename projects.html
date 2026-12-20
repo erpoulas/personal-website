@@ -49,7 +49,7 @@ description: "Web apps, animations, 3D and fabrication projects by Erasmia Poula
       <!-- ===== One project, with a small grid for jumping to any other ===== -->
       <div id="project-view" class="project-view" hidden>
         <nav class="project-picker" aria-label="All projects">
-          <a class="project-picker-close" href="#"><span aria-hidden="true">✕</span><span class="project-picker-name">All projects</span></a>
+          <a class="project-picker-back" href="#" aria-label="Back to all projects"><span aria-hidden="true">←</span> Back</a>
           {% include badge-filter.html %}
           <ul>
             {% for project in site.data.projects %}
