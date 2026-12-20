@@ -33,6 +33,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Add the Sorted Mac app once it is cleaned up and on GitHub, maybe with a simulated demo visitors can click through (done: 0b8afb2)
 - [x] Add badges that filter the projects, above the big grid and beside the small one (done: 737678f)
 - [x] Rethink how the projects are displayed, after the projects above are added (done: 45135fe)
+- [x] Replace the "All projects" button beside an open project with a Back link in the display font (done: 86937de)
 
 ## About & resume
 - [ ] Write more about me and my interests on the home page
