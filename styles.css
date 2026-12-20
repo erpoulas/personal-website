@@ -40,19 +40,16 @@ main {
   padding-bottom: calc(var(--footer-height) * 2);
 }
 
+.print-only {
+  display: none;
+}
+
 /* ===== Typography ===== */
-h1, p, a, .navbar-nav .nav-link, .card-title, .modal-title, .site-footer {
+h1, p, a, .navbar-nav .nav-link, .site-footer {
   color: var(--brand-blue);
   letter-spacing: 0.025em;
 }
 
-/* h1 and .card-title/.modal-title share the same ~1.47x min-to-max
-   ratio (the "my projects" vs. card-title proportion that looked
-   right on phone widths), so that ratio holds at every viewport
-   width, not just at the floor. h1 is capped at its original 60px
-   desktop size; card/modal titles are capped at 40.8px (60 / 1.47) so
-   the ratio still holds exactly at that ceiling too. Other elements
-   below just use their own independent fluid clamp(). */
 h1 {
   font-family: var(--font-display-italic);
   font-weight: 400;
@@ -143,35 +140,36 @@ a {
   object-position: 70% 30%;
 }
 
-/* ===== Project cards =====
-   Cover image on top (beside the text for the featured card on wide
-   screens), then title, description and tags. The whole card is the link
-   (Bootstrap's .stretched-link on the title), so it lifts on hover and
-   shows a focus ring when tabbed to. */
+/* ===== Projects page: every project =====
+   Each card is a picture with a title under it, and the title's link covers
+   the whole card. The featured card takes the space of four, so 13 projects
+   fill four even rows on wide screens. */
+[hidden] {
+  display: none !important;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.75rem;
+  max-width: 1500px;
+  margin: 1.75rem auto 0;
+  padding: 0 clamp(1rem, 4vw, 4rem);
+}
+
 .project-card {
-  border: none;
-  border-radius: 1rem;
-  overflow: hidden; /* clips the cover image to the rounded corners */
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.project-card:has(.stretched-link:focus-visible) {
-  outline: 3px solid var(--brand-blue);
-  outline-offset: 3px;
-}
-
-.project-card .stretched-link:focus-visible {
-  outline: none; /* the ring goes round the whole card instead (above) */
+  position: relative; /* keeps the link below inside its own card */
 }
 
 .project-card-media {
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   background-color: rgba(var(--brand-blue-rgb), 0.08); /* placeholder while the image loads */
 }
 
-.project-card-img {
+.project-card-media img {
   display: block;
   width: 100%;
   height: 100%;
@@ -179,96 +177,365 @@ a {
   transition: transform 0.4s ease;
 }
 
-.project-card .card-body {
-  display: flex;
-  flex-direction: column;
-  padding: 1.25rem 1.25rem 1.4rem;
+.project-card h2 {
+  font-family: var(--font-display-italic);
+  font-weight: 400;
+  font-size: clamp(23px, 0.9rem + 0.9vw, 32px);
+  line-height: 1.1;
+  letter-spacing: 0.025em;
+  margin: 0.65rem 0 0.1rem;
 }
 
-.project-card .card-title a {
+.project-card h2 a {
   font: inherit;
-  color: inherit;
   text-decoration: none;
 }
 
-.project-card .card-text {
-  font-size: 1.05rem;
-  margin: 0 0 1rem;
+.project-card h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
-/* Tags sit at the bottom of the card, so they line up across a row */
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+.project-card-kind,
+.project-card-summary {
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Only the featured card has room for its summary; the rest show it when opened or printed */
+.project-card:not(.project-card-featured) .project-card-summary {
+  display: none;
+}
+
+.project-card-featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.project-card-featured h2 {
+  font-size: clamp(30px, 1.2rem + 1.5vw, 44px);
+}
+
+.project-card-featured .project-card-summary {
+  margin-top: 0.35rem;
+  font-size: 1.1rem;
+}
+
+/* ===== Projects page: one project ===== */
+.project-view {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 3rem);
+}
+
+/* Small grid of every project, always in reach beside the open one */
+.project-picker {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: calc(100dvh - var(--footer-height));
+  overflow-y: auto;
+  padding: 1.25rem 5px 1.5rem; /* room for the outlines, which would be clipped */
+  scrollbar-width: thin;
+}
+
+.project-picker ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
   list-style: none;
-  margin: auto 0 0;
+  margin: 0;
   padding: 0;
 }
 
-.project-tags li {
-  font-family: var(--font-body);
-  font-weight: 300;
-  font-size: 0.85rem;
-  letter-spacing: 0.025em;
-  color: var(--brand-blue);
-  background-color: rgba(var(--brand-blue-rgb), 0.07);
-  border: 1px solid rgba(var(--brand-blue-rgb), 0.3);
-  border-radius: 2rem;
-  padding: 0.15rem 0.7rem;
+.project-picker li a {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-decoration: none;
 }
 
-/* Small label above the featured card's title */
-.project-card-eyebrow {
+.project-picker img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.project-picker a[aria-current] {
+  font-weight: 700;
+}
+
+.project-picker a[aria-current] img {
+  box-shadow: 0 0 0 3px var(--brand-blue);
+}
+
+.project-picker-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-bottom: 1rem;
+  border: 1.5px solid var(--brand-blue);
+  border-radius: 2rem;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.project {
+  scroll-margin-top: 14rem; /* shared links scroll here; this keeps the title and small grid in view */
+}
+
+.project h1 {
+  font-size: clamp(46px, 2rem + 3.4vw, 88px);
+  line-height: 0.98;
+  margin: 1.1rem 0 0.6rem;
+}
+
+.project h1:focus {
+  outline: none; /* focused by script.js for screen readers, not by the visitor */
+}
+
+.project p {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.project-summary {
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem);
+  max-width: 38ch;
+  margin-bottom: 1.75rem;
+}
+
+/* --- What to look at --- */
+.project-frame {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.14);
+  background-color: #fff;
+}
+
+.project-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.project-demo {
+  height: clamp(480px, 76vh, 760px);
+}
+
+.project-video {
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+}
+
+.project-frame-link {
+  font-size: 1rem;
+  text-align: right;
+  margin: 0.6rem 0 0;
+}
+
+.project-picture {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 900px;
+  border-radius: 1rem;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.14);
+}
+
+.project-sketches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 480px));
+  gap: 1.5rem;
+}
+
+.project-details + .project-slides {
+  margin-top: 1rem;
+}
+
+/* --- Facts beside the story --- */
+.project-details {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: 1.5rem clamp(1.5rem, 3vw, 4rem);
+  margin-top: 3rem;
+}
+
+.project-facts {
   font-family: var(--font-body);
+  color: var(--brand-blue);
+  letter-spacing: 0.025em;
+  margin: 0;
+}
+
+.project-facts > div {
+  margin-bottom: 1.4rem;
+}
+
+.project-facts dt {
   font-weight: 700;
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
+  margin-bottom: 0.25rem;
+}
+
+.project-facts dd {
+  font-weight: 300;
+  font-size: 1.1rem;
+  line-height: 1.5;
   margin: 0 0 0.35rem;
 }
 
-/* Featured card: from lg up the image fills the left 7 columns at full
-   card height and the text is centred vertically beside it. */
-@media (min-width: 992px) {
-  .project-card-featured .project-card-media {
-    height: 100%;
+.project-story {
+  max-width: 62ch;
+}
+
+.project-story h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 1.5rem + 1.2vw, 42px);
+  line-height: 1.1;
+  letter-spacing: 0.025em;
+  color: var(--brand-blue);
+  margin: 0 0 0.6rem;
+}
+
+.project-story p {
+  font-size: 1.25rem;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+
+.project-story section + section {
+  margin-top: 2.4rem;
+}
+
+/* Small screens: the picker becomes a strip of square pictures at the top.
+   Their names are hidden but still read out by screen readers. */
+@media (max-width: 991.98px) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
   }
 
-  .project-card-featured .card-body {
+  .project-card-featured {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .project-view {
+    display: block;
+  }
+
+  .project-picker {
+    z-index: 900;
+    display: grid;
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    gap: 0.4rem;
+    max-height: none;
+    overflow: visible;
+    margin: 0 calc(-1 * clamp(1rem, 3vw, 3rem));
+    padding: 0.5rem clamp(0.75rem, 3vw, 3rem);
+    background-color: var(--bg-cream);
+    border-bottom: 1px solid rgba(var(--brand-blue-rgb), 0.3);
+  }
+
+  .project-picker ul,
+  .project-picker li {
+    display: contents; /* lets the pictures share the close button's grid */
+  }
+
+  .project-picker img,
+  .project-picker-close {
+    aspect-ratio: 1;
+    min-height: 0;
+    margin: 0;
+    border-radius: 0.4rem;
+  }
+
+  .project-picker-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .project-details {
+    grid-template-columns: 1fr;
+    margin-top: 2rem;
+  }
+
+  .project-facts {
+    order: 2;
+    border-top: 1px solid rgba(var(--brand-blue-rgb), 0.35);
+    padding-top: 1.25rem;
+  }
+
+  .project-story p {
+    font-size: 1.15rem;
+  }
+
+  .project-demo {
+    height: clamp(480px, 78vh, 640px);
+  }
+
+  .project-sketches {
+    grid-template-columns: minmax(0, 400px);
     justify-content: center;
-    padding: 2rem 2.25rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 1rem;
   }
 
-  .project-card-featured .card-title {
-    font-size: clamp(44px, 2.25rem + 1vw, 54px);
+  .project-picker {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
+}
 
-  .project-card-featured .project-tags {
-    margin-top: 0;
+@media (max-height: 500px) {
+  .project-picker {
+    position: static; /* a phone held sideways has no height to spare */
   }
 }
 
 @media (hover: hover) {
-  .project-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
-  }
-
-  .project-card:hover .project-card-img {
+  .project-card:hover img {
     transform: scale(1.04);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .project-card,
-  .project-card-img {
-    transition: none;
+  .project-picker li a:hover img {
+    box-shadow: 0 0 0 2px rgba(var(--brand-blue-rgb), 0.5);
   }
 
-  .project-card:hover,
-  .project-card:hover .project-card-img {
-    transform: none;
+  .project-picker li a[aria-current]:hover img {
+    box-shadow: 0 0 0 3px var(--brand-blue);
+  }
+
+  .project-picker-close:hover {
+    background-color: var(--brand-blue);
+    color: #fff;
   }
 }
 
@@ -296,121 +563,15 @@ a {
   background-color: var(--brand-blue-dark);
 }
 
-.card-title {
-  font-family: var(--font-display-italic);
-  font-weight: 400;
-  font-size: clamp(34px, 1.955rem + 0.68vw, 40.8px);
-  line-height: 1.05;
-  margin: 0 0 0.4rem;
+/* ===== Slides ===== */
+.project-slides .carousel-inner {
+  border-radius: 1rem;
 }
 
-/* ===== Modal titles ===== */
-.modal-title {
-  font-family: var(--font-display-italic);
-  font-weight: 400;
-  font-size: clamp(34px, 1.955rem + 0.68vw, 40.8px);
-  line-height: 1.1;
+.carousel-item {
+  margin-bottom: 0;
 }
 
-.modal-header {
-  align-items: flex-start;
-}
-
-.modal-header .btn-close {
-  margin-top: 0.25rem;
-}
-
-.modal-body p {
-  margin-left: 0;
-  margin-right: 0;
-}
-
-/* Long URLs (repo links) wrap instead of running off narrow screens */
-.modal-body a {
-  overflow-wrap: anywhere;
-}
-
-/* ===== Previous / Next project buttons (modal footer, built by script.js) ===== */
-.project-nav {
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  gap: 1rem;
-}
-
-.project-nav-link {
-  display: flex;
-  flex-direction: column;
-  max-width: 48%;
-  margin: 0;
-  padding: 0.25rem 0.5rem;
-  border: 0;
-  border-radius: 0.5rem;
-  background: none;
-  color: var(--brand-blue);
-  text-align: left;
-}
-
-.project-nav-next {
-  align-items: flex-end;
-  text-align: right;
-}
-
-.project-nav-label {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-
-.project-nav-title {
-  font-family: var(--font-display-italic);
-  font-size: 1.5rem;
-  line-height: 1.1;
-  letter-spacing: 0.025em;
-}
-
-.project-nav-link:focus-visible {
-  outline: 3px solid var(--brand-blue);
-  outline-offset: 2px;
-}
-
-@media (hover: hover) {
-  .project-nav-link:hover {
-    color: var(--brand-blue-dark);
-  }
-
-  .project-nav-link:hover .project-nav-title {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.15em;
-  }
-}
-
-/* Live app demo: 16:9 on wide screens, taller on phones so the embedded
-   app gets a usable, phone-shaped viewport instead of a thin strip. */
-@media (max-width: 767.98px) {
-  .ratio-demo {
-    --bs-aspect-ratio: 150%;
-  }
-}
-
-/* Tablets held upright: the pop-up is narrow, so these demos need the same tall shape as on phones */
-@media (max-width: 991.98px) and (orientation: portrait) {
-  #modalGalton .ratio-demo,
-  #modalSorted .ratio-demo {
-    --bs-aspect-ratio: 150%;
-  }
-}
-
-/* Phones held sideways: 16:9 would leave the Sorted demo's lists only a row or two tall */
-@media (max-height: 500px) {
-  #modalSorted .ratio-demo {
-    --bs-aspect-ratio: 75%;
-  }
-}
-
-/* ===== Modal carousels ===== */
 .carousel-item img {
   width: 100%;
   height: auto;
@@ -426,7 +587,7 @@ a {
   font-family: var(--font-body);
   font-weight: 300;
   padding: 10px;
-  border-radius: 0 0 5px 5px;
+  border-radius: 0 0 1rem 1rem;
 }
 
 .carousel-indicators {
@@ -452,13 +613,12 @@ a {
   border-radius: 50%;
 }
 
-/* ===== p5.js sketches (modal) =====
+/* ===== p5.js sketches =====
    The sketches draw on a fixed 400x400 canvas, so the iframe is always
    rendered at that size and scaled as a whole (--sketch-scale, set by
    script.js) to fit the frame's width. Nothing gets cropped. */
 .sketch {
-  max-width: 400px;
-  margin: 0 auto;
+  margin: 0;
 }
 
 .sketch-frame {
@@ -467,7 +627,7 @@ a {
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  border-radius: 5px 5px 0 0;
+  border-radius: 1rem 1rem 0 0;
   background-color: rgb(220, 220, 220); /* matches the sketches' background while they load */
 }
 
@@ -480,13 +640,6 @@ a {
   border: 0;
   transform: scale(var(--sketch-scale, 1));
   transform-origin: 0 0;
-}
-
-/* ===== Poster image (modal) ===== */
-.poster-img {
-  max-width: 70%;
-  height: auto;
-  margin-bottom: 1rem;
 }
 
 /* ===== Site footer ===== */
@@ -553,23 +706,6 @@ a {
 
   .profile-pic {
     width: 200px;
-  }
-
-  /* Full-screen modals on phones */
-  .modal-title {
-    font-size: 30px;
-  }
-
-  .modal-body {
-    padding: 1.25rem;
-  }
-
-  .project-nav-title {
-    font-size: 1.2rem;
-  }
-
-  .poster-img {
-    max-width: 100%;
   }
 
   .carousel-control-prev,

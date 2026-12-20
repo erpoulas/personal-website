@@ -1,0 +1,69 @@
+<section>
+  <h2>The question</h2>
+  <p>
+    Portfolio optimization helps investors balance return and risk when selecting assets. I used
+    real historical stock data to compare a classical solver and a quantum algorithm called QAOA,
+    each selecting exactly four assets from a total of 9 stocks.
+  </p>
+</section>
+
+<section>
+  <h2>What is QAOA?</h2>
+  <p>
+    QAOA (Quantum Approximate Optimization Algorithm) is a hybrid quantum-classical algorithm.
+    Quantum circuits are used to generate candidate solutions, and classical optimization is used
+    to tweak the parameters of the quantum gates. Instead of outputting just one answer, QAOA
+    produces a probability distribution over possible solutions.
+  </p>
+</section>
+
+<section>
+  <h2>Mean&ndash;variance optimization</h2>
+  <p>
+    From 2022 and 2023 prices, I computed daily returns, expected returns and the covariance
+    matrix. These feed into the objective function we are trying to minimize. Using Qiskit, I
+    converted it to a QUBO (quadratic unconstrained binary optimization) equation, where 1 means
+    &ldquo;select the asset&rdquo; and 0 means &ldquo;do not select the asset&rdquo;.
+  </p>
+</section>
+
+<section>
+  <h2>Backtest on 2024</h2>
+  <p>
+    I invested the same amount of money in each of the selected stocks from the optimal portfolio:
+    IBM, Johnson &amp; Johnson, NVIDIA and ExxonMobil. It outperformed the equal-weight portfolio
+    over all nine stocks and the SPY benchmark, which tracks the S&amp;P 500.
+  </p>
+  <p>
+    QAOA picked JPMorgan instead of Johnson &amp; Johnson. That was the second-best choice based
+    on 2022 and 2023 prices, but JPMorgan happened to do better in 2024.
+  </p>
+</section>
+
+<section>
+  <h2>Classical vs. QAOA</h2>
+  <p>
+    The classical solver gives the exact solution. QAOA found the same optimal solution in my
+    first run, and near-optimal portfolios (second- and third-best) in later runs. In small
+    problems, the classical exact solver is still superior.
+  </p>
+</section>
+
+<section>
+  <h2>Limitations and future work</h2>
+  <p>
+    With only 9 assets, the search space is tiny, and I used a noiseless simulator, not real
+    quantum hardware. Next steps would be more assets, different QAOA depths and running on real
+    hardware.
+  </p>
+</section>
+
+<section>
+  <h2>How I built it</h2>
+  <p>
+    Built with Python, pandas, NumPy and Qiskit for my Quantum Programming class, starting from
+    the <a
+    href="https://qiskit-community.github.io/qiskit-finance/tutorials/01_portfolio_optimization.html"
+    target="_blank" rel="noopener">Qiskit Finance tutorial</a>.
+  </p>
+</section>

@@ -1,0 +1,57 @@
+{% comment %} One project, opened: title, what to look at, then the facts and the story. {% endcomment %}
+{% assign project = include.project %}
+<article id="{{ project.slug }}" class="project" aria-labelledby="{{ project.slug }}-title" hidden>
+  <h1 id="{{ project.slug }}-title" tabindex="-1">{{ project.title }}</h1>
+  <p class="project-summary">{{ project.summary }}</p>
+
+  <!-- A demo or video can't be printed, so paper gets the cover picture instead -->
+  {% if project.demo or project.video or project.sketches %}
+  <img class="print-only project-print-cover" src="assets/covers/{{ project.cover }}" width="1440" height="810" loading="lazy" alt="{{ project.cover_alt | escape }}">
+  {% endif %}
+
+  <!-- Frames use data-src so they only load while their project is open (script.js) -->
+  {% if project.demo %}
+  <div class="project-frame project-demo">
+    <iframe data-src="{{ project.demo.url }}" title="{{ project.demo.title | escape }}"></iframe>
+  </div>
+  <p class="project-frame-link"><a href="{{ project.demo.url }}" target="_blank" rel="noopener">Open the demo in a new tab ↗</a></p>
+  {% elsif project.video %}
+  <div class="project-frame project-video">
+    <iframe data-src="https://www.youtube.com/embed/{{ project.video }}" title="{{ project.title | escape }} video" allow="encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+  {% elsif project.sketches %}
+  <div class="project-sketches">
+    {% for sketch in project.sketches %}
+    <figure class="sketch">
+      <div class="sketch-frame">
+        <iframe data-src="{{ sketch.url }}" title="{{ sketch.title | escape }}" scrolling="no"></iframe>
+      </div>
+      <figcaption class="sketch-caption">{{ sketch.caption }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  {% elsif project.slides %}
+  {% include slides.html project=project %}
+  {% elsif project.picture %}
+  <img class="project-picture" src="assets/{{ project.picture.image }}" width="{{ project.picture.width }}" height="{{ project.picture.height }}" loading="lazy" alt="{{ project.picture.alt | escape }}">
+  {% endif %}
+
+  <div class="project-details">
+    <dl class="project-facts">
+      <div><dt>Type</dt><dd>{{ project.kind }}</dd></div>
+      {% for fact in project.facts %}
+      <div><dt>{{ fact.label }}</dt><dd>{{ fact.text }}</dd></div>
+      {% endfor %}
+      {% if project.links %}
+      <div><dt>Links</dt>{% for link in project.links %}<dd><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} ↗</a></dd>{% endfor %}</div>
+      {% endif %}
+    </dl>
+    <div class="project-story">
+      {% include projects/{{ project.slug }}.html %}
+    </div>
+  </div>
+
+  {% if project.demo and project.slides %}
+  {% include slides.html project=project %}
+  {% endif %}
+</article>

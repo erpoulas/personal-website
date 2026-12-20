@@ -1,0 +1,23 @@
+{% comment %} Pictures to click through. Never moves by itself. Use: {% raw %}{% include slides.html project=project %}{% endraw %} {% endcomment %}
+{% assign project = include.project %}
+<div id="slides-{{ project.slug }}" class="carousel carousel-light slide project-slides" role="group" aria-roledescription="slideshow" aria-label="Pictures of {{ project.title | escape }}">
+  <div class="carousel-inner">
+    {% for slide in project.slides %}
+    <figure class="carousel-item{% if forloop.first %} active{% endif %}">
+      <img src="assets/{{ slide.image }}" width="1440" height="810" loading="lazy" alt="{{ slide.alt | escape }}">
+      <figcaption class="carousel-caption">{{ slide.caption }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#slides-{{ project.slug }}" data-bs-slide="prev" aria-label="Previous picture">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#slides-{{ project.slug }}" data-bs-slide="next" aria-label="Next picture">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+  </button>
+  <div class="carousel-indicators">
+    {% for slide in project.slides %}
+    <button type="button" data-bs-target="#slides-{{ project.slug }}" data-bs-slide-to="{{ forloop.index0 }}"{% if forloop.first %} class="active" aria-current="true"{% endif %} aria-label="{{ slide.caption | escape }}"></button>
+    {% endfor %}
+  </div>
+</div>
