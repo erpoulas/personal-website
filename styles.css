@@ -362,7 +362,7 @@ a {
   gap: clamp(1.5rem, 3vw, 3.5rem);
   max-width: 1480px;
   margin: 0 auto;
-  padding: 0 clamp(1rem, 3vw, 3rem);
+  padding: 1.75rem clamp(1rem, 3vw, 3rem) 0;
 }
 
 /* Small grid of every project, always in reach beside the open one */
@@ -609,6 +609,7 @@ a {
 
   .project-view {
     display: block;
+    padding-top: 0.9rem;
   }
 
   .project-picker {
