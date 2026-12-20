@@ -2,5 +2,6 @@
 # Keep repo-only notes out of the published site.
 exclude:
   - AGENTS.md
+  - README.md
   - TASKS.md
   - CLAUDE.md
