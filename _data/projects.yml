@@ -9,7 +9,8 @@
 #   summary   one line, shown at the top of the project and on the printed page
 #   cover     16:9 picture in assets/covers/, described by cover_alt
 #   facts     short label and text pairs shown beside the story
-#   links     shown under the facts
+#   links     shown under the facts. List the live site first if there is one,
+#             even when its demo is embedded too.
 #
 # What a visitor sees first is one of these:
 #   demo      a live page to embed. Add "new_tab: true" if that site doesn't
@@ -30,6 +31,7 @@
   facts:
     - { label: Made with, text: "Next.js, TypeScript, Supabase" }
   links:
+    - { label: Live site, url: "https://www.mindfulplanner.app" }
     - { label: Code on GitHub, url: "https://github.com/erpoulas/the_mindful_planner" }
   demo:
     url: https://www.mindfulplanner.app/demo
@@ -87,6 +89,7 @@
     - { label: My part, text: "Product direction, user research, front-end development" }
     - { label: Made by, text: A team }
   links:
+    - { label: Live site, url: "https://startrelaying.com" }
     - { label: Try the live demo, url: "https://startrelaying.com/demo" }
   demo:
     url: https://startrelaying.com/demo
@@ -160,6 +163,7 @@
     - { label: Made with, text: "three.js, Rapier, WebXR" }
     - { label: Started as, text: Undergraduate research }
   links:
+    - { label: Live site, url: "https://erpoulas.github.io/galton-vr/" }
     - { label: Code on GitHub, url: "https://github.com/erpoulas/galton-vr" }
   demo:
     url: https://erpoulas.github.io/galton-vr/
@@ -177,6 +181,7 @@
     - { label: Hosted on, text: "Vercel, Neon" }
     - { label: My part, text: "The coding, for a group project" }
   links:
+    - { label: Live site, url: "https://roommate-app-flax.vercel.app" }
     - { label: Code on GitHub, url: "https://github.com/erpoulas/RoommateApp" }
   demo:
     url: https://roommate-app-flax.vercel.app/demo
