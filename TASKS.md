@@ -34,6 +34,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Add badges that filter the projects, above the big grid and beside the small one (done: 737678f)
 - [x] Rethink how the projects are displayed, after the projects above are added (done: 45135fe)
 - [x] Replace the "All projects" button beside an open project with a Back link in the display font (done: 86937de)
+- [x] Bring back previous and next links, above the open project's title, with more space under the navbar (done: 24d7055, 3a51add)
 
 ## About & resume
 - [ ] Write more about me and my interests on the home page
