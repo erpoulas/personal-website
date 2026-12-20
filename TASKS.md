@@ -9,6 +9,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Make the project cover images sharp: The Mindful Planner's was captured at 1x and looks pixelated, and the others are too small and too compressed for high-resolution screens (done: b7d341b)
 - [x] Add "Previous / Next" buttons to the project popups so visitors can flip through projects without closing them (done: ebcc123)
 - [x] Update The Mindful Planner cover image to show the app's new design (done: 0e9401f)
+- [ ] Add a pixel art favicon with my initials (claimed: portfolio session, 2026-12-19)
 
 ## Projects
 - [x] Add three projects from the Form class: Stackable Pillow Ottoman, Trojan Horsey and the espresso cups (done: 4dcbb40, d49ca76, f6d06cf)
