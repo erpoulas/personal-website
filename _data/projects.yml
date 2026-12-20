@@ -4,7 +4,8 @@
 #
 #   slug      the project's link (erpoulas.com/projects.html#slug) and the name
 #             of its story file, _includes/projects/<slug>.html
-#   kind      a word or two under the title
+#   kind      a word or two beside the story
+#   badges    one or more from _data/badges.yml, for filtering the projects
 #   summary   one line, shown at the top of the project and on the printed page
 #   cover     16:9 picture in assets/covers/, described by cover_alt
 #   facts     short label and text pairs shown beside the story
@@ -21,6 +22,7 @@
   title: The Mindful Planner
   featured: true
   kind: Web app
+  badges: [Apps]
   summary: A calendar built around your intentions, with events, tasks, and a journal in one place.
   cover: mindful-planner.jpg
   cover_alt: The Mindful Planner's week view, with colour-coded events, a journal and sticky notes
@@ -35,6 +37,7 @@
 - slug: sorted
   title: Sorted
   kind: Mac app
+  badges: [Apps]
   summary: A Mac app that tidies messy folders with AI that never sends your files anywhere.
   cover: sorted.jpg
   cover_alt: "The word sorted in blue pixel letters beside the Mac app, which marks copied files Keep or Trash"
@@ -49,6 +52,7 @@
 - slug: nightfall
   title: Nightfall Animation
   kind: Animation
+  badges: [Animation, 3D]
   summary: A spooky animation following a butterfly as day turns to night, trailed by a mysterious figure.
   cover: nightfall.jpg
   cover_alt: "A blue butterfly on a stop sign in a dark city street at night"
@@ -61,6 +65,7 @@
 - slug: skiing-penguin
   title: Skiing Penguin Animation
   kind: Animation
+  badges: [Animation, 3D]
   summary: A character animation following a penguin skiing down a snowy slope.
   cover: skiing-penguin.jpg
   cover_alt: "A snowy hill dotted with low-poly pine trees"
@@ -73,6 +78,7 @@
 - slug: relay
   title: Relay
   kind: Web app
+  badges: [Apps]
   summary: "My senior entrepreneurship capstone project, currently an MVP: one calm place for families to manage an aging parent's paperwork."
   cover: relay.jpg
   cover_alt: "Relay's caregiver home screen, with counts of tasks, papers and people helping"
@@ -90,6 +96,7 @@
 - slug: ottoman
   title: Stackable Pillow Ottoman
   kind: Product design
+  badges: [Design, 3D]
   summary: Modular floor pillows that button together into an ottoman, modeled in Blender and sewn from thrifted fabric.
   cover: ottoman.jpg
   cover_alt: "The ottoman's 3D model beside the finished pillows, a dog-print one on top of a light gray one"
@@ -107,6 +114,7 @@
 - slug: trojan-horsey
   title: Trojan Horsey
   kind: 3D modeling
+  badges: [Design, 3D]
   summary: "A conceptual Mario Kart design: a wooden Trojan Horse on wheels, with balloons for a glider."
   cover: trojan-horsey.jpg
   cover_alt: "A wooden Trojan Horse kart on wheels with a bunch of colorful balloons"
@@ -121,6 +129,7 @@
 - slug: espresso-cups
   title: Seven Espresso Cups
   kind: 3D modeling
+  badges: [Design, 3D]
   summary: Seven playful takes on the espresso cup, from a stack of donuts to a lily pad.
   cover: cups.jpg
   cover_alt: "Six of the 3D modeled cups, including a stack of donuts and a pixelated mug"
@@ -138,6 +147,7 @@
 - slug: galton-board
   title: 3D Galton Board
   kind: Interactive lesson
+  badges: [Math & data, Creative coding, 3D]
   summary: A 3D classroom where students pull a lever, drop hundreds of balls and find out why chance makes a bell curve.
   cover: galton-board.jpg
   cover_alt: "A 3D classroom with a wooden Galton board, colorful balls piled into a bell curve, and an equation in chalk"
@@ -153,6 +163,7 @@
 - slug: task-app
   title: Task Management Web App
   kind: Web app
+  badges: [Apps]
   summary: Spruce, a gamified chore app for roommates, with karma, a shared calendar and weekly winners.
   cover: task-app.jpg
   cover_alt: "Three phone screens from the Spruce chore app: the task list, the household and the weekly round-up"
@@ -176,6 +187,7 @@
 - slug: p5-sketches
   title: Experimenting in p5.js
   kind: Creative coding
+  badges: [Creative coding]
   summary: Playful sketches in p5.js exploring timing, easing, and visual rhythm.
   cover: p5-sketches.jpg
   cover_alt: "Two p5.js sketches: three dots of a loading animation, and a panel of labelled sliders"
@@ -191,6 +203,7 @@
 - slug: quantum-portfolio
   title: Quantum Portfolio Picker
   kind: Data science
+  badges: [Math & data]
   summary: Can a quantum algorithm choose stocks? I tested one against an exact solver, using real market data.
   cover: quantum-portfolio.jpg
   cover_alt: "A line chart of 2024 returns: the QAOA pick up 68%, the classical pick up 55%, all nine stocks up 37% and SPY up 26%"
@@ -204,6 +217,7 @@
 - slug: waterbottle-poster
   title: Waterbottle Pitch Poster
   kind: Graphic design
+  badges: [Design]
   summary: A concept poster pitching a water bottle brand through visual storytelling.
   cover: waterbottle-poster.jpg
   cover_alt: "The Hydrasoft water bottle poster"

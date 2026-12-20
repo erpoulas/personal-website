@@ -8,7 +8,7 @@ description: "Web apps, animations, 3D and fabrication projects by Erasmia Poula
   <head>
     {% include head.html %}
     <!-- Without JavaScript, every project is simply shown below the grid -->
-    <noscript><style>.project-view, .project { display: block !important; } .project-picker { display: none; }</style></noscript>
+    <noscript><style>.project-view, .project { display: block !important; } .project-picker, .badge-filter { display: none; }</style></noscript>
   </head>
 
   <body>
@@ -25,15 +25,20 @@ description: "Web apps, animations, 3D and fabrication projects by Erasmia Poula
         <h1 class="text-center">My Projects</h1>
         <p class="text-center">A showcase of creative tech, design, and CS work.</p>
 
+        {% include badge-filter.html %}
+        <p id="badge-count" class="visually-hidden" role="status"></p>
+
         <div class="project-grid">
           {% for project in site.data.projects %}
-          <article class="project-card{% if project.featured %} project-card-featured{% endif %}">
+          <article class="project-card{% if project.featured %} project-card-featured{% endif %}" data-badges="{{ project.badges | join: '|' | escape }}">
             <div class="project-card-media">
               <img src="assets/covers/{{ project.cover }}" width="1440" height="810"{% unless project.featured %} loading="lazy"{% endunless %} alt="{{ project.cover_alt | escape }}">
             </div>
             <div class="project-card-text">
               <h2><a href="#{{ project.slug }}">{{ project.title }}</a></h2>
-              <p class="project-card-kind">{{ project.kind }}</p>
+              <ul class="project-card-badges" aria-label="Badges">
+                {% for badge in project.badges %}<li>{{ badge | escape }}</li>{% endfor %}
+              </ul>
               <p class="project-card-summary">{{ project.summary }}</p>
             </div>
           </article>
@@ -45,9 +50,10 @@ description: "Web apps, animations, 3D and fabrication projects by Erasmia Poula
       <div id="project-view" class="project-view" hidden>
         <nav class="project-picker" aria-label="All projects">
           <a class="project-picker-close" href="#"><span aria-hidden="true">✕</span><span class="project-picker-name">All projects</span></a>
+          {% include badge-filter.html %}
           <ul>
             {% for project in site.data.projects %}
-            <li><a href="#{{ project.slug }}" title="{{ project.title | escape }}"><img src="assets/covers/{{ project.cover }}" width="1440" height="810" loading="lazy" alt=""><span class="project-picker-name">{{ project.title }}</span></a></li>
+            <li data-badges="{{ project.badges | join: '|' | escape }}"><a href="#{{ project.slug }}" title="{{ project.title | escape }}"><img src="assets/covers/{{ project.cover }}" width="1440" height="810" loading="lazy" alt=""><span class="project-picker-name">{{ project.title }}</span></a></li>
             {% endfor %}
           </ul>
         </nav>

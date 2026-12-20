@@ -1,0 +1,7 @@
+{% comment %} Badges that show only some projects. Used above the big grid and beside the small one; script.js keeps the two in step. {% endcomment %}
+<div class="badge-filter" role="group" aria-label="Show only">
+  <button type="button" class="badge-button" data-badge="" aria-pressed="true">All</button>
+  {% for badge in site.data.badges %}
+  <button type="button" class="badge-button" data-badge="{{ badge | escape }}" aria-pressed="false">{{ badge | escape }}</button>
+  {% endfor %}
+</div>

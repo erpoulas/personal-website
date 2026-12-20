@@ -1,0 +1,8 @@
+# The badges visitors can filter projects by, in the order they appear.
+# A project gets one by listing it under "badges" in projects.yml.
+- Apps
+- 3D
+- Animation
+- Design
+- Creative coding
+- Math & data

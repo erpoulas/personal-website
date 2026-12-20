@@ -197,6 +197,52 @@ a {
   object-position: 70% 30%;
 }
 
+/* ===== Badges that filter the projects ===== */
+.badge-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+}
+
+.badge-button {
+  flex: none;
+  min-height: 40px;
+  padding: 0.35rem 1.1rem;
+  border: 1.5px solid var(--brand-blue);
+  border-radius: 2rem;
+  background: none;
+  color: var(--brand-blue);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  letter-spacing: 0.025em;
+}
+
+.badge-button[aria-pressed='true'] {
+  background-color: var(--brand-blue);
+  color: #fff;
+}
+
+.project-picker .badge-filter {
+  justify-content: flex-start;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  padding: 0;
+}
+
+.project-picker .badge-button {
+  min-height: 30px;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+@media (hover: hover) {
+  .badge-button:not([aria-pressed='true']):hover {
+    background-color: rgba(var(--brand-blue-rgb), 0.1);
+  }
+}
+
 /* ===== Projects page: every project =====
    Each card is a picture with a title under it, and the title's link covers
    the whole card. The featured card takes the space of four, so 13 projects
@@ -254,10 +300,24 @@ a {
   inset: 0;
 }
 
-.project-card-kind {
-  font-size: 0.95rem;
-  font-weight: 700;
-  margin: 0;
+.project-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.4rem 0 0.5rem;
+  padding: 0;
+}
+
+.project-card-badges li {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.025em;
+  color: var(--brand-blue);
+  background-color: rgba(var(--brand-blue-rgb), 0.07);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.3);
+  border-radius: 2rem;
+  padding: 0.05rem 0.6rem;
 }
 
 .project-card-summary {
@@ -286,8 +346,8 @@ a {
     margin-top: 1.1rem;
   }
 
-  .project-card-featured .project-card-kind {
-    font-size: 1.1rem;
+  .project-card-featured .project-card-badges li {
+    font-size: 0.95rem;
   }
 
   .project-card-featured .project-card-summary {
@@ -531,6 +591,17 @@ a {
   .project-picker ul,
   .project-picker li {
     display: contents; /* lets the pictures share the close button's grid */
+  }
+
+  /* One line above the pictures, which slides sideways if it doesn't fit */
+  .project-picker .badge-filter {
+    grid-column: 1 / -1;
+    order: -1;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 calc(-1 * clamp(0.75rem, 3vw, 3rem));
+    padding: 4px clamp(0.75rem, 3vw, 3rem);
+    scrollbar-width: none;
   }
 
   .project-picker img,
@@ -799,6 +870,7 @@ a {
   .site-footer,
   .skip-link,
   .project-picker,
+  .badge-filter,
   .project-frame,
   .project-frame-link,
   .project-sketches,
@@ -874,9 +946,12 @@ a {
     margin: 0;
   }
 
-  .project-card .project-card-kind {
-    font-size: 10pt;
-    font-weight: 700;
+  .project-card .project-card-badges {
+    margin: 1mm 0;
+  }
+
+  .project-card .project-card-badges li {
+    font-size: 8.5pt;
   }
 
   .project-card .project-card-summary {

@@ -100,7 +100,23 @@ function followAddress() {
   else showProjectList();
 }
 
+// Badges: show only the projects that have the chosen one, in the big and
+// the small grid alike. An empty badge means every project.
+function filterByBadge(badge) {
+  document.querySelectorAll('[data-badges]').forEach((item) => {
+    item.hidden = badge !== '' && !item.dataset.badges.split('|').includes(badge);
+  });
+  document.querySelectorAll('.badge-button').forEach((button) => {
+    button.setAttribute('aria-pressed', button.dataset.badge === badge);
+  });
+  const count = projectList.querySelectorAll('[data-badges]:not([hidden])').length;
+  document.getElementById('badge-count').textContent = `Showing ${count} projects`;
+}
+
 if (projectList) {
+  document.querySelectorAll('.badge-button').forEach((button) => {
+    button.addEventListener('click', () => filterByBadge(button.dataset.badge));
+  });
   window.addEventListener('hashchange', followAddress);
   window.addEventListener('load', () => loadPictures(projectList));
   document.addEventListener('keydown', (event) => {
