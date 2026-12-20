@@ -31,6 +31,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Add the QAOA pick, a title and clearer labels to the quantum project graphs (done: 4b13409)
 - [x] Say that the Waterbottle Pitch Poster was designed in Photoshop (done: 2db6a5c)
 - [x] Add the Sorted Mac app once it is cleaned up and on GitHub, maybe with a simulated demo visitors can click through (done: 0b8afb2)
+- [x] Add badges that filter the projects, above the big grid and beside the small one (done: 737678f)
 - [x] Rethink how the projects are displayed, after the projects above are added (done: 45135fe)
 
 ## About & resume
