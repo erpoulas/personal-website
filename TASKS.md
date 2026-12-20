@@ -28,6 +28,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Add the quantum portfolio project, with a chart and a corrected notebook (done: e733124)
 - [x] Add a "Computer fabrication" tag to the Stackable Pillow Ottoman card (done: 84b7320)
 - [x] Link the quantum project popup to its own GitHub repo and slides (done: a9614d8)
+- [ ] Say that the Waterbottle Pitch Poster was designed in Photoshop (claimed: resume session, 2026-12-20)
 - [ ] Add the Sorted Mac app once it is cleaned up and on GitHub, maybe with a simulated demo visitors can click through (claimed: agent-1, 2026-12-20)
 - [ ] Rethink how the projects are displayed, after the projects above are added
 
