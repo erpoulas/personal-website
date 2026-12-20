@@ -132,12 +132,43 @@ function filterByBadge(badge) {
   document.getElementById('badge-count').textContent = `Showing ${count} projects`;
 }
 
+// Touchscreens: swiping left on an open project goes to the next one, and
+// swiping right to the previous one.
+const SWIPE_DISTANCE = 60; // px a finger must travel sideways
+const SCREEN_EDGE = 30; // px left alone, since phones use edge swipes to go back
+let swipeStart = null;
+
+function startSwipe(event) {
+  const { clientX: x, clientY: y } = event.touches[0];
+  const usesOwnSwipes = event.target.closest('.carousel, .project-picker');
+  const nearEdge = x < SCREEN_EDGE || x > window.innerWidth - SCREEN_EDGE;
+  const zoomedIn = window.visualViewport.scale > 1.05; // then a swipe moves around the page
+  const ignored = event.touches.length > 1 || usesOwnSwipes || nearEdge || zoomedIn;
+  swipeStart = ignored ? null : { x, y };
+}
+
+function endSwipe(event) {
+  if (!swipeStart) return;
+  const { clientX, clientY } = event.changedTouches[0];
+  const across = clientX - swipeStart.x;
+  const down = clientY - swipeStart.y;
+  swipeStart = null;
+
+  const isSideways = Math.abs(across) > SWIPE_DISTANCE && Math.abs(across) > Math.abs(down) * 2;
+  const isSelectingText = !window.getSelection().isCollapsed;
+  if (!isSideways || isSelectingText || projectView.querySelector('.project-steps').hidden) return;
+  document.getElementById(across < 0 ? 'next-project' : 'previous-project').click();
+}
+
 if (projectList) {
   document.querySelectorAll('.badge-button').forEach((button) => {
     button.addEventListener('click', () => filterByBadge(button.dataset.badge));
   });
   window.addEventListener('hashchange', followAddress);
   window.addEventListener('load', () => loadPictures(projectList));
+  projectView.addEventListener('touchstart', startSwipe, { passive: true });
+  projectView.addEventListener('touchend', endSwipe);
+  projectView.addEventListener('touchcancel', () => { swipeStart = null; });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && openProject) window.location.hash = '';
   });
