@@ -108,3 +108,13 @@ if (projectList) {
   });
   followAddress();
 }
+
+// "Skip to content" moves past the navbar, and past the small grid of
+// projects when one is open. Handled here because following the link would
+// change the address and close the open project.
+document.querySelector('.skip-link').addEventListener('click', (event) => {
+  event.preventDefault();
+  const target = openProject ? openProject.querySelector('h1') : document.getElementById('main');
+  target.focus();
+  target.scrollIntoView();
+});

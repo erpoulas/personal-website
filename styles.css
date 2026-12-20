@@ -40,8 +40,65 @@ main {
   padding-bottom: calc(var(--footer-height) * 2);
 }
 
+/* ===== Keyboard and screen reader help ===== */
+:focus-visible {
+  outline: 3px solid var(--brand-blue);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+main:focus {
+  outline: none; /* only focused by the skip link, to move past the navbar */
+}
+
+/* The outline goes round a card's whole picture and title, not just its title */
+.project-card:has(a:focus-visible) {
+  outline: 3px solid var(--brand-blue);
+  outline-offset: 6px;
+  border-radius: 0.75rem;
+}
+
+.project-card a:focus-visible {
+  outline: none;
+}
+
+/* Hidden until someone presses Tab */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1100;
+  padding: 0.6rem 1.2rem;
+  border-radius: 2rem;
+  background-color: var(--brand-blue);
+  color: #fff;
+  font-weight: 400;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  color: #fff;
+  transform: none;
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
+
 .print-only {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .project-card:hover img,
+  .btn-primary:hover {
+    transform: none !important;
+  }
 }
 
 /* ===== Typography ===== */
