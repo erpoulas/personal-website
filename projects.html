@@ -783,6 +783,11 @@ description: "Web apps, animations, 3D and fabrication projects by Erasmia Poula
               classical solver, which always finds the best answer, and to QAOA, a quantum algorithm
               that searches by chance. I ran QAOA on a simulator, not a real quantum computer.
             </p>
+            <p>
+              QAOA needs the problem written as a QUBO (quadratic unconstrained binary optimization)
+              equation. Each stock is a 1 (pick it) or a 0 (skip it), breaking the four-stock rule adds
+              a penalty, and the lowest score wins.
+            </p>
 
             <p class="fw-bold mb-1">How the best portfolio did in 2024</p>
             <img src="assets/quantum/returns.jpg" class="img-fluid mb-2" width="1440" height="1080" loading="lazy"
