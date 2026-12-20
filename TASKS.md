@@ -27,7 +27,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Show the Galton board first, then the task app, then p5.js (done: 1088375)
 - [ ] Add the quantum portfolio project, with charts and a corrected notebook (claimed: portfolio-session, 2026-12-20)
 - [ ] Add a "Computer fabrication" tag to the Stackable Pillow Ottoman card (claimed: portfolio-session, 2026-12-20)
-- [ ] Add the Sorted Mac app once it is cleaned up and on GitHub, maybe with a simulated demo visitors can click through
+- [ ] Add the Sorted Mac app once it is cleaned up and on GitHub, maybe with a simulated demo visitors can click through (claimed: agent-1, 2026-12-20)
 - [ ] Rethink how the projects are displayed, after the projects above are added
 
 ## About & resume
