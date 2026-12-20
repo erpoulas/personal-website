@@ -770,3 +770,203 @@ a {
     width: 12%;
   }
 }
+
+/* ===== Printing =====
+   The projects page prints as a short handout of every project, or as a
+   single project when one is open. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  .navbar,
+  .site-footer,
+  .skip-link,
+  .project-picker,
+  .project-frame,
+  .project-frame-link,
+  .project-sketches,
+  .carousel-control-prev,
+  .carousel-control-next,
+  .carousel-indicators {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  .print-contact {
+    margin: 0 0 5mm;
+    font-size: 10pt;
+  }
+
+  body {
+    display: block;
+    min-height: 0;
+    background: none;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  h1,
+  .project h1 {
+    font-size: 34pt;
+    margin: 0 0 3mm;
+  }
+
+  h1, h2, dt {
+    break-after: avoid;
+  }
+
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .hero-text {
+    font-size: 20pt;
+  }
+
+  /* Every project: one row each, never split between pages */
+  .project-grid {
+    display: block;
+    max-width: none;
+    margin: 5mm 0 0;
+    padding: 0;
+  }
+
+  .project-card {
+    display: grid;
+    grid-template-columns: 46mm 1fr;
+    gap: 7mm;
+    align-items: center;
+    break-inside: avoid;
+    margin-bottom: 5mm;
+  }
+
+  .project-card-media {
+    border-radius: 3mm;
+    box-shadow: none;
+  }
+
+  .project-card h2,
+  .project-card-featured h2 {
+    font-size: 19pt;
+    margin: 0;
+  }
+
+  .project-card .project-card-kind {
+    font-size: 10pt;
+    font-weight: 700;
+  }
+
+  .project-card .project-card-summary {
+    display: block !important;
+    font-size: 11pt;
+    margin: 1mm 0 0;
+  }
+
+  /* One project */
+  .project-view {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .project-summary {
+    max-width: none;
+    font-size: 14pt;
+    margin-bottom: 5mm;
+  }
+
+  .project-print-cover,
+  .project-picture {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 95mm;
+    border-radius: 3mm;
+    box-shadow: none;
+  }
+
+  .project-print-cover {
+    width: 98mm;
+  }
+
+  .project-details {
+    display: block; /* columns don't split across pages reliably */
+    margin-top: 7mm;
+  }
+
+  .project-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3mm 10mm;
+    border: 0;
+    padding: 0;
+    margin-bottom: 5mm;
+    break-inside: avoid;
+  }
+
+  .project-facts > div {
+    max-width: 75mm;
+    margin: 0;
+  }
+
+  .project-facts dd {
+    font-size: 10.5pt;
+  }
+
+  .project-story {
+    max-width: none;
+  }
+
+  .project-story h2 {
+    font-size: 18pt;
+  }
+
+  .project-story p {
+    font-size: 11pt;
+    line-height: 1.5;
+    margin-bottom: 3mm;
+  }
+
+  .project-story section {
+    break-inside: avoid; /* keeps each heading with its text */
+  }
+
+  .project-story section + section {
+    margin-top: 5mm;
+  }
+
+  /* A link can't be clicked on paper, so its address is printed too */
+  .project-facts a::after,
+  .project-story a::after {
+    content: ' (' attr(href) ')';
+    font-size: 8.5pt;
+    overflow-wrap: anywhere;
+  }
+
+  /* Slides: every picture, two across */
+  .project-slides .carousel-inner {
+    overflow: visible;
+  }
+
+  .project-slides .carousel-item {
+    display: inline-block; /* unlike a grid, this never splits a picture between pages */
+    float: none;
+    width: 48%;
+    margin: 0 1% 4mm 0;
+    break-inside: avoid;
+  }
+
+  .project-slides .carousel-caption {
+    padding: 1mm 0 0;
+    background: none;
+    color: var(--brand-blue);
+    font-size: 10pt;
+  }
+}
