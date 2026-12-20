@@ -13,6 +13,7 @@ This is Erasmia Poulassichidis's personal portfolio site, served at **erpoulas.c
 - **Scripts:** `script.js` keeps `--footer-height` in sync with the fixed footer, and loads modal iframes (YouTube, p5.js, the Mindful Planner demo) only while their modal is open. Put embeds in `data-src`, not `src`, so they don't load with the page and stop playing when the modal closes. It also adds the "Previous / Next" buttons to the bottom of each project modal, following the order of the cards on the page, so never write those by hand.
 - **Assets:** images live in `assets/`.
 - **p5.js sketches:** `sketches/<name>/` holds copies of the p5.js editor sketches shown in the projects popup (`index.html` plus `sketch.js`), so they embed without the editor's header bar. Each draws on a fixed 400×400 canvas, and `.sketch-frame` scales it to fit. If a sketch changes in the editor, copy its `sketch.js` over again.
+- **Sorted demo:** `demos/sorted/` is a small plain-JavaScript walk through the Sorted Mac app. `recording.js` holds real results recorded from the app, so don't edit the AI's answers by hand.
 - `_config.yml` keeps repo-only files (`AGENTS.md`, `TASKS.md`) out of the published site. Add any new Markdown or notes file to its `exclude` list, or GitHub Pages will publish it as a page.
 
 ### Adding a project

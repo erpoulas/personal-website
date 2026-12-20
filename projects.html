@@ -55,6 +55,27 @@ description: "Web apps, animations, 3D and fabrication projects by Erasmia Poula
       <!-- Cards grid (justify-content-center centres a short last row) -->
       <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 justify-content-center">
 
+        <!-- Sorted (Mac app) -->
+        <div class="col">
+          <article class="card project-card h-100">
+            <div class="project-card-media">
+              <img src="assets/covers/sorted.jpg" class="project-card-img" width="1440" height="810" loading="lazy"
+                   alt="The word sorted in blue pixel letters beside the Mac app, which marks copied files Keep or Trash">
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">
+                <a href="#modalSorted" class="stretched-link" data-bs-toggle="modal" data-bs-target="#modalSorted">Sorted</a>
+              </h2>
+              <p class="card-text">A Mac app that tidies messy folders with AI that never sends your files anywhere.</p>
+              <ul class="project-tags">
+                <li>Mac app</li>
+                <li>Swift</li>
+                <li>Apple Intelligence</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
         <!-- Blender Animations -->
         <div class="col">
           <article class="card project-card h-100">
@@ -314,6 +335,45 @@ description: "Web apps, animations, 3D and fabrication projects by Erasmia Poula
             </p>
             <p class="text-start">
               github repo: <a href="https://github.com/erpoulas/the_mindful_planner">github.com/erpoulas/the_mindful_planner</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sorted modal: a demo that replays recorded results, hosted in demos/sorted/ -->
+    <div class="modal fade" id="modalSorted" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered modal-fullscreen-sm-down">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Sorted</h5>
+            <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body text-center">
+            <div class="ratio ratio-16x9 ratio-demo mb-2">
+              <iframe data-src="demos/sorted/" title="Sorted demo"></iframe>
+            </div>
+            <p class="text-end mb-3">
+              <small><a href="demos/sorted/" target="_blank" rel="noopener">Open the demo in a new tab ↗</a></small>
+            </p>
+
+            <p class="text-start">
+              Sorted cleans up folders full of names like "scan0021.pdf" and "essay_FINAL_v3 (1).docx".
+              It finds copies and leftovers you may not need, then reads what's left and suggests
+              a folder and a clearer name for each file.
+            </p>
+            <p class="text-start">
+              Most AI tools want you to upload your files first. Sorted uses Apple Intelligence
+              right on your Mac and has no permission to use the internet, so your files stay
+              with you. Nothing changes until you approve the plan, and you can undo it afterwards.
+            </p>
+            <p class="text-start">
+              I built it with Swift and SwiftUI, using Apple's Foundation Models for the AI and
+              Vision to read text in pictures and scans. It also has a student mode that sorts
+              school files by class.
+            </p>
+            <p class="text-start mb-0">
+              <a href="https://github.com/erpoulas/sorted-app" target="_blank" rel="noopener">View the code on GitHub</a>
             </p>
           </div>
         </div>

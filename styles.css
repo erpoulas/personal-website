@@ -395,10 +395,18 @@ a {
   }
 }
 
-/* Tablets held upright: the pop-up is narrow, so the Galton board needs the same tall shape as on phones */
+/* Tablets held upright: the pop-up is narrow, so these demos need the same tall shape as on phones */
 @media (max-width: 991.98px) and (orientation: portrait) {
-  #modalGalton .ratio-demo {
+  #modalGalton .ratio-demo,
+  #modalSorted .ratio-demo {
     --bs-aspect-ratio: 150%;
+  }
+}
+
+/* Phones held sideways: 16:9 would leave the Sorted demo's lists only a row or two tall */
+@media (max-height: 500px) {
+  #modalSorted .ratio-demo {
+    --bs-aspect-ratio: 75%;
   }
 }
 
