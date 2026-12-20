@@ -31,22 +31,22 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Add the QAOA pick, a title and clearer labels to the quantum project graphs (done: 4b13409)
 - [x] Say that the Waterbottle Pitch Poster was designed in Photoshop (done: 2db6a5c)
 - [x] Add the Sorted Mac app once it is cleaned up and on GitHub, maybe with a simulated demo visitors can click through (done: 0b8afb2)
-- [ ] Rethink how the projects are displayed, after the projects above are added (claimed: portfolio-redesign, 2026-12-20)
+- [x] Rethink how the projects are displayed, after the projects above are added (done: 45135fe)
 
 ## About & resume
 - [ ] Write more about me and my interests on the home page
 - [ ] Add the updated resume as a PDF, without a phone number or address
 
 ## Accessibility
-- [ ] Give the home page profile photo (`assets/me.jpg`) `alt` text (claimed: portfolio-redesign, 2026-12-20)
+- [x] Give the home page profile photo (`assets/me.jpg`) `alt` text (done: c03a4d9)
 - [x] Fix the task app carousel's image `alt` text: most slides are labelled "Dashboard" or "Analytics" instead of the screen they show (done: 58cbfee)
-- [ ] Give the footer's GitHub and LinkedIn icon buttons accessible names (`aria-label`) (claimed: portfolio-redesign, 2026-12-20)
-- [ ] Give the modal close buttons accessible names (`aria-label="Close"`) (claimed: portfolio-redesign, 2026-12-20)
-- [ ] Make the whole site easy to use with a keyboard or screen reader: skip link, visible focus, named videos, nothing that moves or plays by itself (claimed: portfolio-redesign, 2026-12-20)
+- [x] Give the footer's GitHub and LinkedIn icon buttons accessible names (`aria-label`) (done: c03a4d9)
+- [x] Give the modal close buttons accessible names (`aria-label="Close"`) (done: 45135fe)
+- [x] Make the whole site easy to use with a keyboard or screen reader: skip link, visible focus, named videos, nothing that moves or plays by itself (done: c03a4d9)
 
 ## Printing
-- [ ] Make the pages print well: whole cards, no missing pictures, and one project at a time when a project is open (claimed: portfolio-redesign, 2026-12-20)
+- [x] Make the pages print well: whole cards, no missing pictures, and one project at a time when a project is open (done: 26bb999)
 
 ## Housekeeping
-- [ ] Add `rel="noopener"` to the external links that open in a new tab (footer GitHub/LinkedIn and the repo links in the modals) (claimed: portfolio-redesign, 2026-12-20)
+- [x] Add `rel="noopener"` to the external links that open in a new tab (footer GitHub/LinkedIn and the repo links in the modals) (done: c03a4d9, 45135fe)
 - [x] Add a README for people who find the repo on GitHub (done: 0103c26)
