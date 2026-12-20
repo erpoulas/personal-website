@@ -779,30 +779,47 @@ description: "Web apps, animations, 3D and fabrication projects by Erasmia Poula
           </div>
           <div class="modal-body">
             <p>
-              Pick 4 stocks out of 9 that balance risk and return. I gave that problem to an exact
-              classical solver, which always finds the best answer, and to QAOA, a quantum algorithm
-              that searches by chance. I ran QAOA on a simulator, not a real quantum computer.
-            </p>
-            <p>
-              QAOA needs the problem written as a QUBO (quadratic unconstrained binary optimization)
-              equation. Each stock is a 1 (pick it) or a 0 (skip it), breaking the four-stock rule adds
-              a penalty, and the lowest score wins.
+              Portfolio optimization helps investors balance return and risk when selecting assets. I used
+              real historical stock data to compare a classical solver and a quantum algorithm called QAOA,
+              each selecting exactly four assets from a total of 9 stocks.
             </p>
 
-            <p class="fw-bold mb-1">How the best portfolio did in 2024</p>
+            <p class="fw-bold mb-1">What is QAOA?</p>
+            <p>
+              QAOA (Quantum Approximate Optimization Algorithm) is a hybrid quantum-classical algorithm.
+              Quantum circuits are used to generate candidate solutions, and classical optimization is used
+              to tweak the parameters of the quantum gates. Instead of outputting just one answer, QAOA
+              produces a probability distribution over possible solutions.
+            </p>
+
+            <p class="fw-bold mb-1">Mean&ndash;variance optimization</p>
+            <p>
+              From 2022 and 2023 prices, I computed daily returns, expected returns and the covariance matrix.
+              These feed into the objective function we are trying to minimize. Using Qiskit, I converted it to
+              a QUBO (quadratic unconstrained binary optimization) equation, where 1 means &ldquo;select the
+              asset&rdquo; and 0 means &ldquo;do not select the asset&rdquo;.
+            </p>
+
+            <p class="fw-bold mb-1">Backtest on 2024</p>
             <img src="assets/quantum/returns.jpg" class="img-fluid mb-2" width="1440" height="1080" loading="lazy"
                  alt="Line chart of 2024 returns. The best portfolio ended up 55%, all nine stocks 37%, and the S&amp;P 500 26%.">
             <p>
-              The solver chose IBM, Johnson &amp; Johnson, NVIDIA and ExxonMobil, using prices from 2022
-              and 2023 only. I then checked the pick against 2024. Most of the gain came from NVIDIA, and
-              one good year doesn&#39;t prove it would work again.
+              I invested the same amount of money in each of the selected stocks from the optimal portfolio:
+              IBM, Johnson &amp; Johnson, NVIDIA and ExxonMobil. It outperformed the equal-weight portfolio over
+              all nine stocks and the SPY benchmark, which tracks the S&amp;P 500.
             </p>
 
-            <p class="fw-bold mb-1">Quantum vs. classical</p>
+            <p class="fw-bold mb-1">Classical vs. QAOA</p>
             <p>
-              Because QAOA relies on chance, its answer can change. My first run matched the exact solver,
-              but later runs landed on the second- or third-best portfolio. With only nine stocks, the
-              classical solver is the better tool.
+              The classical solver gives the exact solution. QAOA found the same optimal solution in my first
+              run, and near-optimal portfolios (second- and third-best) in later runs. In small problems, the
+              classical exact solver is still superior.
+            </p>
+
+            <p class="fw-bold mb-1">Limitations and future work</p>
+            <p>
+              With only 9 assets, the search space is tiny, and I used a noiseless simulator, not real quantum
+              hardware. Next steps would be more assets, different QAOA depths and running on real hardware.
             </p>
 
             <p>
