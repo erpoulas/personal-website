@@ -10,6 +10,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Add "Previous / Next" buttons to the project popups so visitors can flip through projects without closing them (done: ebcc123)
 - [x] Update The Mindful Planner cover image to show the app's new design (done: 0e9401f)
 - [x] Add a pixel art favicon with my initials (done: 79a5900)
+- [ ] Add a preview image and description for when the site is shared on LinkedIn and elsewhere (claimed: agent-1, 2026-12-20)
 
 ## Projects
 - [x] Add three projects from the Form class: Stackable Pillow Ottoman, Trojan Horsey and the espresso cups (done: 4dcbb40, d49ca76, f6d06cf)
