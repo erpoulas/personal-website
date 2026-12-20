@@ -21,7 +21,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Put the two animations first in the project grid (done: 9d5d5c6)
 - [x] Show the new design of the Spruce task app: cover, screenshots and description (done: c7d5fb6)
 - [x] Add the Spruce live demo to its popup once the app is online (done: a18ddde)
-- [ ] Add the Galton board once its update is finished
+- [ ] Add the Galton board once its update is finished (claimed: portfolio session, 2026-12-19)
 - [ ] Add the Sorted Mac app once it is cleaned up and on GitHub, maybe with a simulated demo visitors can click through
 - [ ] Rethink how the projects are displayed, after the projects above are added
 
