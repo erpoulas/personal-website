@@ -10,7 +10,12 @@
   {% endif %}
 
   <!-- Frames use data-src so they only load while their project is open (script.js) -->
-  {% if project.demo %}
+  {% if project.demo.new_tab %}
+  <a class="project-frame project-demo-link" href="{{ project.demo.url }}" target="_blank" rel="noopener">
+    <img src="assets/covers/{{ project.cover }}" width="1440" height="810" loading="lazy" alt="">
+    <span>Try the live demo ↗</span>
+  </a>
+  {% elsif project.demo %}
   <div class="project-frame project-demo">
     <iframe data-src="{{ project.demo.url }}" title="{{ project.demo.title | escape }}"></iframe>
   </div>

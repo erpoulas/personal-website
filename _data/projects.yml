@@ -12,7 +12,8 @@
 #   links     shown under the facts
 #
 # What a visitor sees first is one of these:
-#   demo      a live page to embed
+#   demo      a live page to embed. Add "new_tab: true" if that site doesn't
+#             allow embedding: the cover then links to the demo instead.
 #   video     a YouTube video ID
 #   slides    pictures to click through (with a demo, they go after the story)
 #   sketches  p5.js sketches
@@ -87,6 +88,10 @@
     - { label: Made by, text: A team }
   links:
     - { label: Try the live demo, url: "https://startrelaying.com/demo" }
+  demo:
+    url: https://startrelaying.com/demo
+    title: The Relay demo
+    new_tab: true
   slides:
     - { image: relay/home.jpg, caption: Caregiver Home, alt: "Relay's caregiver home screen, with counts of tasks, papers and people helping" }
     - { image: relay/todo.jpg, caption: To-Do List, alt: "A to-do list of appointments, bills and paperwork, each with who is handling it" }

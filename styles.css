@@ -505,6 +505,32 @@ a {
   height: clamp(480px, 76vh, 760px);
 }
 
+/* For demos that can't be embedded: the cover picture, with a button over it */
+.project-demo-link {
+  display: grid;
+  place-items: center;
+}
+
+.project-demo-link > * {
+  grid-area: 1 / 1;
+}
+
+.project-demo-link img {
+  width: 100%;
+  height: auto;
+  opacity: 0.55; /* softens the picture so the button stands out */
+}
+
+.project-demo-link span {
+  z-index: 1;
+  padding: 0.8rem 1.8rem;
+  border-radius: 2rem;
+  background-color: var(--brand-blue);
+  color: #fff;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1rem + 0.6vw, 1.5rem);
+}
+
 .project-video {
   aspect-ratio: 16 / 9;
   background-color: #000;
@@ -737,6 +763,10 @@ a {
 
   .project-picker li a[aria-current]:hover img {
     box-shadow: 0 0 0 3px var(--brand-blue);
+  }
+
+  .project-demo-link:hover img {
+    opacity: 0.75;
   }
 
   .project-picker-back:hover,
