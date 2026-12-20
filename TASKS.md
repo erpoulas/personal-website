@@ -45,3 +45,4 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 
 ## Housekeeping
 - [ ] Add `rel="noopener"` to the external links that open in a new tab (footer GitHub/LinkedIn and the repo links in the modals)
+- [x] Add a README for people who find the repo on GitHub (done: 0103c26)
