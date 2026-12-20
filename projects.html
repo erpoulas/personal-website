@@ -242,6 +242,27 @@ description: "Web apps, animations, 3D and fabrication projects by Erasmia Poula
           </article>
         </div>
 
+        <!-- Quantum portfolio optimization -->
+        <div class="col">
+          <article class="card project-card h-100">
+            <div class="project-card-media">
+              <img src="assets/covers/quantum-portfolio.jpg" class="project-card-img" width="1440" height="810" loading="lazy"
+                   alt="A line chart of 2024 returns: the best portfolio up 55%, all nine stocks up 37% and the S&amp;P 500 up 26%">
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">
+                <a href="#modalQuantum" class="stretched-link" data-bs-toggle="modal" data-bs-target="#modalQuantum">Quantum Portfolio Picker</a>
+              </h2>
+              <p class="card-text">Can a quantum algorithm choose stocks? I tested one against an exact solver, using real market data.</p>
+              <ul class="project-tags">
+                <li>Data science</li>
+                <li>Python</li>
+                <li>Qiskit</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
         <!-- Waterbottle Pitch Poster -->
         <div class="col">
           <article class="card project-card h-100">
@@ -742,6 +763,56 @@ description: "Web apps, animations, 3D and fabrication projects by Erasmia Poula
 
             <p class="text-start mb-0">
               <a href="https://github.com/erpoulas/galton-vr" target="_blank" rel="noopener">View the code on GitHub</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quantum portfolio modal: a chart and the notebook -->
+    <div class="modal fade" id="modalQuantum" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Quantum Portfolio Picker</h5>
+            <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Pick 4 stocks out of 9 that balance risk and return. I gave that problem to an exact
+              classical solver, which always finds the best answer, and to QAOA, a quantum algorithm
+              that searches by chance. I ran QAOA on a simulator, not a real quantum computer.
+            </p>
+
+            <p class="fw-bold mb-1">How the best portfolio did in 2024</p>
+            <img src="assets/quantum/returns.jpg" class="img-fluid mb-2" width="1440" height="1080" loading="lazy"
+                 alt="Line chart of 2024 returns. The best portfolio ended up 55%, all nine stocks 37%, and the S&amp;P 500 26%.">
+            <p>
+              The solver chose IBM, Johnson &amp; Johnson, NVIDIA and ExxonMobil, using prices from 2022
+              and 2023 only. I then checked the pick against 2024. Most of the gain came from NVIDIA, and
+              one good year doesn&#39;t prove it would work again.
+            </p>
+
+            <p class="fw-bold mb-1">Quantum vs. classical</p>
+            <p>
+              Because QAOA relies on chance, its answer can change. My first run matched the exact solver,
+              but later runs landed on the second- or third-best portfolio. With only nine stocks, the
+              classical solver is the better tool.
+            </p>
+
+            <p class="fw-bold mb-1">What I learned</p>
+            <p>
+              My first version named the wrong stocks, because the price data came back in alphabetical
+              order and my list didn&#39;t. One line fixed it, and now I check my labels against the data.
+            </p>
+
+            <p>
+              Built with Python, pandas, NumPy and Qiskit for my Quantum Programming class, starting from the
+              <a href="https://qiskit-community.github.io/qiskit-finance/tutorials/01_portfolio_optimization.html" target="_blank" rel="noopener">Qiskit Finance tutorial</a>.
+            </p>
+
+            <p class="mb-0">
+              <a href="https://github.com/erpoulas/personal-website/blob/main/assets/quantum/portfolio-optimization.ipynb" target="_blank" rel="noopener">View the notebook on GitHub</a>
             </p>
           </div>
         </div>
