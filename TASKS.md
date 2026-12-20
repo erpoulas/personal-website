@@ -37,6 +37,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Bring back previous and next links, above the open project's title, with more space under the navbar (done: 24d7055, 3a51add)
 - [x] Swipe left or right to move between projects on touchscreens (done: de9393d)
 - [x] Start Relay with its demo and put the screenshots last, like the task app (done: aaa61c3)
+- [x] List the live site beside the GitHub link for every project that has one (done: 6b088ec)
 - [ ] Embed Relay's demo instead of linking to it, if the Relay team lets erpoulas.com frame their site: then remove `new_tab` in `_data/projects.yml`
 
 ## About & resume
