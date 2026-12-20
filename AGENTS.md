@@ -6,25 +6,30 @@ Guidance for AI coding agents working in this repo.
 
 This is Erasmia Poulassichidis's personal portfolio site, served at **erpoulas.com** (see `CNAME`). It is a small static site built by **GitHub Pages with Jekyll**: every push to `main` rebuilds and redeploys the live site within a minute or two. There is no local build step, no package manager and no test suite.
 
-- **Pages:** `index.html` (home: heading, photo, short intro) and `projects.html` (a wide featured card for The Mindful Planner, then a grid of project cards with a cover image, title, short description and tags; clicking anywhere on a card opens a Bootstrap modal with the project's video, live demo, image carousel or poster).
+- **Pages:** `index.html` (home: heading, photo, short intro) and `projects.html` (a grid of picture cards with a bigger featured one; clicking a card swaps the grid for that project, without reloading, beside a small grid for jumping to any other). Each project has its own address, like `projects.html#sorted`.
+- **Projects:** `_data/projects.yml` is the one list of projects. `projects.html` loops over it to build the grid, the small grid and each project (`_includes/project.html`, with picture slides from `_includes/slides.html`). Each project's story is in `_includes/projects/<slug>.html`.
 - **Shared pieces:** `_includes/head.html` (meta tags, fonts, Bootstrap, scripts, analytics), `_includes/nav.html` and `_includes/footer.html`. Pages pull them in with `{% include ... %}`. Each page starts with Jekyll front matter (`title:`), which `head.html` uses for the `<title>`.
 - **Stack:** plain HTML, [Bootstrap 5.3](https://getbootstrap.com/docs/5.3/) loaded from a CDN, one stylesheet (`styles.css`) and one script (`script.js`). Analytics: GoatCounter and Umami (both in `head.html`).
 - **Styles:** `styles.css` starts with design tokens (`--brand-blue`, `--bg-cream`, the fonts...). Reuse them instead of hard-coding colours or fonts. Display fonts ("Seriously Nostalgic" and its italic) load from showit.co; body text is Archivo from Google Fonts.
-- **Scripts:** `script.js` keeps `--footer-height` in sync with the fixed footer, and loads modal iframes (YouTube, p5.js, the Mindful Planner demo) only while their modal is open. Put embeds in `data-src`, not `src`, so they don't load with the page and stop playing when the modal closes. It also adds the "Previous / Next" buttons to the bottom of each project modal, following the order of the cards on the page, so never write those by hand.
+- **Scripts:** `script.js` keeps `--footer-height` in sync with the fixed footer, opens and closes projects when the address changes, and loads iframes (YouTube, p5.js, live demos) only while their project is open. Put embeds in `data-src`, not `src`, so they don't load with the page and stop playing when the project closes.
 - **Assets:** images live in `assets/`.
-- **p5.js sketches:** `sketches/<name>/` holds copies of the p5.js editor sketches shown in the projects popup (`index.html` plus `sketch.js`), so they embed without the editor's header bar. Each draws on a fixed 400×400 canvas, and `.sketch-frame` scales it to fit. If a sketch changes in the editor, copy its `sketch.js` over again.
+- **p5.js sketches:** `sketches/<name>/` holds copies of the p5.js editor sketches shown on the projects page (`index.html` plus `sketch.js`), so they embed without the editor's header bar. Each draws on a fixed 400×400 canvas, and `.sketch-frame` scales it to fit. If a sketch changes in the editor, copy its `sketch.js` over again.
 - **Sorted demo:** `demos/sorted/` is a small plain-JavaScript walk through the Sorted Mac app. `recording.js` holds real results recorded from the app, so don't edit the AI's answers by hand.
 - `_config.yml` keeps repo-only files (`AGENTS.md`, `TASKS.md`) out of the published site. Add any new Markdown or notes file to its `exclude` list, or GitHub Pages will publish it as a page.
 
 ### Adding a project
-1. Add a card to the grid in `projects.html` (copy an existing `.col` block). Keep the description to one or two lines and give it two or three tags (`.project-tags`): what kind of project it is first (Web app, Animation...), then the main tools.
-2. Give the card a cover image in `assets/covers/`: a screenshot, video frame or the artwork itself, as a 16:9 JPEG at 1440×810 so it stays sharp on high-resolution phone screens. Take screenshots at 2× pixel density, and put portrait images on a blurred copy of themselves, like `waterbottle-poster.jpg`. Add `width`/`height`, `loading="lazy"` and `alt` text.
-3. The card's title link (`.stretched-link`) is what makes the whole card clickable. Its `href` and `data-bs-target` must match the modal's `id`.
-4. Add its modal below the grid, with that unique `id`. Use the same `modal-dialog` classes as the other modals (`modal-lg modal-dialog-centered modal-fullscreen-sm-down`) so it goes full-screen on phones.
-5. Videos and other embeds go in a `.ratio` wrapper with `data-src`. Images get `alt` text and `loading="lazy"`.
+1. Make a cover image in `assets/covers/`: a screenshot, video frame or the artwork itself, as a 16:9 JPEG at 1440×810 (1920×1080 for the featured project) so it stays sharp on high-resolution screens. Take screenshots at 2× pixel density, and put portrait images on a blurred copy of themselves, like `waterbottle-poster.jpg`.
+2. Add the project to `_data/projects.yml`. The comment at the top explains each field.
+3. Write its story in `_includes/projects/<slug>.html`: one `<section>` per heading, with an `<h2>` and one or more `<p>`. The file must exist or the site won't build.
+4. The grid is made for 13 projects: the featured card takes the space of four, so 13 fill the rows evenly. With a different number, check for gaps at the end.
+
+### Accessibility and printing
+- Every picture needs `alt` text, every icon-only button or link an `aria-label`, and every iframe a `title`. No video or slideshow should start by itself.
+- Everything must work with the keyboard alone, with a visible outline on whatever is selected.
+- The `@media print` rules at the end of `styles.css` print the projects page as a short handout, or one project when it is open. Check both (Cmd+P or Ctrl+P) after changing the layout.
 
 ### Screen sizes
-The site must work **and look good** from a 320px-wide phone up to a wide desktop. Bootstrap's breakpoints are used throughout (`sm` 576px, `md` 768px, `lg` 992px, `xl` 1200px). Phone-specific styles are grouped at the bottom of `styles.css`. Hover-only effects go inside `@media (hover: hover)` so they don't stick after a tap on a touchscreen.
+The site must work **and look good** from a 320px-wide phone up to a wide desktop. Bootstrap's breakpoints are used throughout (`sm` 576px, `md` 768px, `lg` 992px, `xl` 1200px). Phone styles for the projects page sit right after its other styles in `styles.css`; the rest are grouped near the bottom, above the print styles. Hover-only effects go inside `@media (hover: hover)` so they don't stick after a tap on a touchscreen.
 
 ## Working agreements
 
@@ -38,8 +43,8 @@ The site must work **and look good** from a 320px-wide phone up to a wide deskto
 
 ### Checking your work
 There are no automated tests, so look at the result:
-- Check every change at phone (375px and 320px wide), tablet (about 820px) and desktop (about 1440px) widths, plus a phone held sideways (about 812 × 375). Open the modals you touched as well.
-- Jekyll isn't installed on this machine. To preview, either push to a branch and look at it some other way, or render the pages yourself by pasting the `_includes` files into the pages (only `{% include %}`, `{{ page.title }}` and the `{% if page.url == ... %}` in `nav.html` need handling) and screenshot them with headless Chrome. Headless Chrome on Windows won't make its window narrower than about 500px, so to test phone widths load the page in a fixed-width `<iframe>` inside a wider window.
+- Check every change at phone (375px and 320px wide), tablet (about 820px) and desktop (about 1440px) widths, plus a phone held sideways (about 812 × 375). Open the projects you touched as well.
+- Jekyll isn't installed on this machine. To preview, either push to a branch and look at it some other way, or render the pages yourself with a Liquid library such as `liquidjs` (with `jekyllInclude` on, and `_data/projects.yml` passed in as `site.data.projects`) and screenshot them with headless Chrome. Headless Chrome on Windows won't make its window narrower than about 500px, so to test phone widths load the page in a fixed-width `<iframe>` inside a wider window.
 - Keep anything you generate for previews (rendered pages, screenshots, scripts) outside the repo.
 
 ### Git
