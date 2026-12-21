@@ -42,7 +42,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 
 ## About & resume
 - [ ] Write more about me and my interests on the home page
-- [ ] Add the updated resume as a PDF, without a phone number or address
+- [x] ~~Add the updated resume as a PDF~~: decided not to put the resume on the site, as it feels too personal (2026-12-20)
 
 ## Accessibility
 - [x] Give the home page profile photo (`assets/me.jpg`) `alt` text (done: c03a4d9)
