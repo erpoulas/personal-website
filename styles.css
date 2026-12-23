@@ -5,6 +5,7 @@
   --brand-blue-dark: darkblue;
   --bg-cream: #f4f1ea;
   --site-bg-image: url('https://images.unsplash.com/photo-1615716272018-7c5b1216e262?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  --site-bg-image-fallback: url('assets/site-bg.jpg'); /* local copy, shown if Unsplash doesn't load */
   --footer-height: 80px; /* kept in sync at runtime by script.js */
   --font-display: 'Seriously Nostalgic', sans-serif;
   --font-display-italic: 'Seriously Nostalgic Italic', sans-serif;
@@ -141,7 +142,8 @@ a {
 
 /* ===== Navbar ===== */
 .navbar, .site-footer {
-  background-image: var(--site-bg-image);
+  /* Unsplash on top; the local copy underneath shows through if it fails */
+  background-image: var(--site-bg-image), var(--site-bg-image-fallback);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
