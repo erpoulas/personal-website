@@ -11,6 +11,7 @@ Checklist of features and fixes for the portfolio site. See [AGENTS.md](./AGENTS
 - [x] Update The Mindful Planner cover image to show the app's new design (done: 0e9401f)
 - [x] Add a pixel art favicon with my initials (done: 79a5900)
 - [x] Add a preview image and description for when the site is shared on LinkedIn and elsewhere (done: 971dab1)
+- [ ] Keep a copy of the Unsplash nav and footer photo in `assets/` and show it when the Unsplash one doesn't load (claimed: footer-image session, 2026-12-23)
 
 ## Projects
 - [x] Add three projects from the Form class: Stackable Pillow Ottoman, Trojan Horsey and the espresso cups (done: 4dcbb40, d49ca76, f6d06cf)
