@@ -4,8 +4,6 @@ My portfolio site, with web apps, 3D animation, fabrication and data science pro
 
 **[Visit the site](https://erpoulas.com)**
 
-![The Mindful Planner, the featured project on the site](assets/covers/mindful-planner.jpg)
-
 ## How it's built
 
 - **HTML, CSS and JavaScript** with Bootstrap 5.3
